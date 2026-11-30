@@ -15,6 +15,7 @@ BLOG6_SOURCE = ROOT / "docs/企画/BLOG-0006/BLOG-0006_Blogger掲載用.html"
 BLOG7_SOURCE = ROOT / "docs/企画/BLOG-0007/BLOG-0007_Blogger掲載用.html"
 BLOG8_SOURCE = ROOT / "docs/企画/BLOG-0008/BLOG-0008_本文_作業稿.md"
 BLOG9_SOURCE = ROOT / "docs/企画/BLOG-0009/BLOG-0009_本文_作業稿.md"
+BLOG10_SOURCE = ROOT / "docs/企画/BLOG-0010/BLOG-0010_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -52,6 +53,9 @@ BLOG9_TITLE = "AIとやってみる 音楽編｜ChatGPTとGeminiでオリジナ�
 BLOG9_PERMALINK = "ai-try-music-001.html"
 BLOG9_LIST_PERMALINK = "ai-try-music.html"
 BLOG9_DESCRIPTION = "ChatGPTでのMIDI制作は単調でファイル制限にも直面。音楽の設計はChatGPT、実際の音源生成はGeminiと役割を分け、オリジナル曲『Piston and Steel』を完成させた体験。"
+BLOG10_TITLE = "マンガ・アニメ編｜こんな世界を考えた作者がすごい！『タテの国』"
+BLOG10_PERMALINK = "recommended-manga-anime-001-tate-no-kuni.html"
+BLOG10_DESCRIPTION = "田中空さんの漫画『タテの国』を紹介。天空から下界へと縦に伸びる独特な世界の発想に驚かされた作品。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -64,6 +68,7 @@ ARTICLES = [
     {"title": BLOG7_TITLE, "permalink": BLOG7_PERMALINK, "part": "たかのおすすめ｜映画", "description": BLOG7_DESCRIPTION, "published_date": "2026-11-26"},
     {"title": BLOG8_TITLE, "permalink": BLOG8_PERMALINK, "part": "丸得情報｜第1回", "description": BLOG8_DESCRIPTION, "published_date": "2026-11-27"},
     {"title": BLOG9_TITLE, "permalink": BLOG9_PERMALINK, "part": "AIとやってみる｜音楽編", "description": BLOG9_DESCRIPTION, "published_date": "2026-11-27"},
+    {"title": BLOG10_TITLE, "permalink": BLOG10_PERMALINK, "part": "たかのおすすめ｜漫画", "description": BLOG10_DESCRIPTION, "published_date": "2026-11-30"},
 ]
 SERIES_ARTICLES = ARTICLES[:4]
 
@@ -106,6 +111,22 @@ def render_recommendation_banner():
       <a class="series-link" href="recommendations-music.html">おすすめ（音楽）</a>
       <a class="series-link" href="recommendations-movie.html">おすすめ（映画）</a>
       <a class="series-link" href="recommendations-manga.html">おすすめ（漫画）</a>
+      <a class="series-link series-link-all" href="articles.html">すべての記事</a>
+    </nav>
+  </div>
+</section>"""
+
+
+def render_manga_recommendation_banner():
+    return """<section class="series-banner" aria-labelledby="recommendation-title">
+  <div class="series-banner-inner">
+    <p class="series-kicker">たかのおすすめ｜漫画</p>
+    <h2 class="series-title" id="recommendation-title">自分が出会った、いいものを紹介</h2>
+    <p class="series-description">印象に残った漫画や、読んで驚かされた作品を紹介します。</p>
+    <nav class="series-links" aria-label="おすすめカテゴリー">
+      <a class="series-link" href="recommendations-music.html">おすすめ（音楽）</a>
+      <a class="series-link" href="recommendations-movie.html">おすすめ（映画）</a>
+      <a class="series-link" href="recommendations-manga.html" aria-current="page">おすすめ（漫画）</a>
       <a class="series-link series-link-all" href="articles.html">すべての記事</a>
     </nav>
   </div>
@@ -268,7 +289,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -287,6 +308,7 @@ blog4_html = BLOG4_SOURCE.read_text(encoding="utf-8")
 blog5_html = BLOG5_SOURCE.read_text(encoding="utf-8")
 blog6_html = BLOG6_SOURCE.read_text(encoding="utf-8")
 blog7_html = BLOG7_SOURCE.read_text(encoding="utf-8")
+blog10_html = BLOG10_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -671,6 +693,7 @@ def article_variant(base_page, title, permalink, body_html):
         render_ai_try_series_banner(permalink)
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK)
+        else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
@@ -687,6 +710,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG7_PERMALINK: "たかのおすすめ｜映画",
         BLOG8_PERMALINK: "丸得情報｜第1回",
         BLOG9_PERMALINK: "AIとやってみる｜音楽編",
+        BLOG10_PERMALINK: "たかのおすすめ｜漫画",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -704,6 +728,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG7_PERMALINK: BLOG7_DESCRIPTION,
         BLOG8_PERMALINK: BLOG8_DESCRIPTION,
         BLOG9_PERMALINK: BLOG9_DESCRIPTION,
+        BLOG10_PERMALINK: BLOG10_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -756,6 +781,7 @@ blog8_markdown = BLOG8_SOURCE.read_text(encoding="utf-8")
 blog8_body = render_blog8_markdown(blog8_markdown)
 page8 = article_variant(page, BLOG8_TITLE, BLOG8_PERMALINK, blog8_body)
 page9 = article_variant(page, BLOG9_TITLE, BLOG9_PERMALINK, blog9_body)
+page10 = article_variant(page, BLOG10_TITLE, BLOG10_PERMALINK, blog10_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -765,6 +791,7 @@ page9 = article_variant(page, BLOG9_TITLE, BLOG9_PERMALINK, blog9_body)
 (DIST / BLOG7_PERMALINK).write_text(page7, encoding="utf-8")
 (DIST / BLOG8_PERMALINK).write_text(page8, encoding="utf-8")
 (DIST / BLOG9_PERMALINK).write_text(page9, encoding="utf-8")
+(DIST / BLOG10_PERMALINK).write_text(page10, encoding="utf-8")
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
@@ -1086,7 +1113,7 @@ build_collection_page(
     [
         ("おすすめ（音楽）", "公開中の音楽記事を一覧で紹介します。", "recommendations-music.html"),
         ("おすすめ（映画）", "公開中の映画記事を一覧で紹介します。", "recommendations-movie.html"),
-        ("おすすめ（漫画）", "漫画のおすすめ記事。公開できる記事を順次追加します。", "recommendations-manga.html"),
+        ("おすすめ（漫画）", "公開中の漫画記事を一覧で紹介します。", "recommendations-manga.html"),
     ],
 )
 build_collection_page(
@@ -1107,8 +1134,8 @@ build_collection_page(
     "おすすめ（漫画）",
     "recommendations-manga.html",
     "たかのおすすめ漫画の記事一覧。",
-    [],
-    "漫画のおすすめ記事は、これから順次追加していきます。",
+    [item for item in ARTICLES if item["permalink"] == BLOG10_PERMALINK],
+    "印象に残った漫画や、読んで驚かされた作品を紹介します。",
 )
 build_collection_page(
     "丸得情報",
@@ -1333,4 +1360,5 @@ print(f"built {DIST / BLOG5_PERMALINK}")
 print(f"built {DIST / BLOG6_PERMALINK}")
 print(f"built {DIST / BLOG7_PERMALINK}")
 print(f"built {DIST / BLOG8_PERMALINK}")
+print(f"built {DIST / BLOG10_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")
