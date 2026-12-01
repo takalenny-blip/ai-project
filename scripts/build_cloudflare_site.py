@@ -710,7 +710,7 @@ def ensure_common_collaboration_footer(body_html):
         'そのための作業環境づくりについては、こちらのnote記事で紹介している。</p>'
         f'<p><a href="{COMMON_NOTE_URL}">{COMMON_NOTE_LABEL}</a></p>'
     )
-    return body_html.rstrip() + "\\n\\n" + footer
+    return body_html.rstrip() + "\n\n" + footer
 
 
 def article_variant(base_page, title, permalink, body_html):
