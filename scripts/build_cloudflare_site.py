@@ -1278,7 +1278,16 @@ a:focus-visible {
             raise SystemExit(f"cannot add accessible link colors: missing </head> in {page_path.name}")
         if 'id="accessible-link-colors"' not in page_html:
             page_html = page_html.replace("</head>", css + "\n</head>", 1)
-            page_path.write_text(page_html, encoding="utf-8")
+        if page_path.name != "quote-samples.html" and 'G-X863DLC8HL' not in page_html:
+            ga4_tag = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-X863DLC8HL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X863DLC8HL');
+</script>"""
+            page_html = page_html.replace("</head>", ga4_tag + "\n</head>", 1)
+        page_path.write_text(page_html, encoding="utf-8")
 
 
 apply_accessible_link_colors()
