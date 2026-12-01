@@ -757,7 +757,7 @@ def article_variant(base_page, title, permalink, body_html):
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
-        else "" if permalink == BLOG11_PERMALINK
+        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK)
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
