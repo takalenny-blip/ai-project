@@ -701,10 +701,8 @@ COMMON_NOTE_LABEL = "AIと一緒に作る！自分専用のAI作業環境構築�
 def ensure_common_collaboration_footer(body_html):
     """Normalize every article's final AI-collaboration CTA to the shared note guide."""
     heading = '<h2>AIとの協働を、もっと続けていくために</h2>'
-    if COMMON_NOTE_URL in body_html and heading in body_html and COMMON_NOTE_LABEL in body_html:
-        return body_html
 
-    # Remove the older BLOG-0004 CTA section before appending the shared block.
+    # Remove the older BLOG-0004 CTA section before locating the note link.
     body_html = re.sub(
         r'<section\b[^>]*class=["\']note-guide["\'][^>]*>.*?</section>',
         "",
@@ -712,40 +710,35 @@ def ensure_common_collaboration_footer(body_html):
         flags=re.DOTALL,
     )
 
-    # Replace legacy CTA blocks whose headings differed from the common heading.
-    if COMMON_NOTE_URL in body_html:
-        legacy_heading = (
-            r'<h[23][^>]*>[^<]*(?:AIと一緒に、できることを増やしたい方へ|'
-            r'もっと深く楽しみたい方へ)[^<]*</h[23]>'
-        )
-        note_link_paragraph = (
-            r'<p>\s*<a\b[^>]*href=["\']'
-            + re.escape(COMMON_NOTE_URL)
-            + r'["\'][^>]*>.*?</a>\s*</p>'
-        )
-        body_html = re.sub(
-            legacy_heading + r'.*?' + note_link_paragraph,
-            "",
-            body_html,
-            count=1,
-            flags=re.DOTALL,
-        )
+    note_link_paragraph = (
+        r'<p>\s*<a\b[^>]*href=["\']'
+        + re.escape(COMMON_NOTE_URL)
+        + r'["\'][^>]*>.*?</a>\s*</p>'
+    )
+    link_match = re.search(note_link_paragraph, body_html, flags=re.DOTALL)
 
-    # BLOG-0005 already has the common heading; normalize only its link label.
-    if COMMON_NOTE_URL in body_html:
-        anchor_pattern = (
-            r'(<a\b[^>]*href=["\']'
-            + re.escape(COMMON_NOTE_URL)
-            + r'["\'][^>]*>).*?(</a>)'
-        )
-        body_html = re.sub(
-            anchor_pattern,
-            lambda match: match.group(1) + COMMON_NOTE_LABEL + match.group(2),
-            body_html,
-            count=1,
-        )
+    if link_match:
         if heading in body_html:
-            return body_html
+            heading_pos = body_html.rfind(heading, 0, link_match.start())
+            if heading_pos >= 0:
+                trailing = body_html[link_match.end():]
+                if not trailing.strip() and COMMON_NOTE_LABEL in link_match.group(0):
+                    return body_html
+                # Keep any article disclaimer or postscript after the CTA, then
+                # place the shared CTA at the actual end of the article.
+                body_html = body_html[:heading_pos] + body_html[link_match.end():]
+            else:
+                body_html = body_html[:link_match.start()] + body_html[link_match.end():]
+        else:
+            legacy_heading = (
+                r'<h[23][^>]*>[^<]*(?:AIと一緒に、できることを増やしたい方へ|'
+                r'もっと深く楽しみたい方へ)[^<]*</h[23]>'
+            )
+            legacy_match = re.search(legacy_heading, body_html, flags=re.DOTALL)
+            if legacy_match and legacy_match.start() < link_match.start():
+                body_html = body_html[:legacy_match.start()] + body_html[link_match.end():]
+            else:
+                body_html = body_html[:link_match.start()] + body_html[link_match.end():]
 
     footer = (
         heading
