@@ -16,6 +16,7 @@ BLOG7_SOURCE = ROOT / "docs/企画/BLOG-0007/BLOG-0007_Blogger掲載用.html"
 BLOG8_SOURCE = ROOT / "docs/企画/BLOG-0008/BLOG-0008_本文_作業稿.md"
 BLOG9_SOURCE = ROOT / "docs/企画/BLOG-0009/BLOG-0009_本文_作業稿.md"
 BLOG10_SOURCE = ROOT / "docs/企画/BLOG-0010/BLOG-0010_GitHub_Pages用.html"
+BLOG11_SOURCE = ROOT / "docs/企画/BLOG-0011/BLOG-0011_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -56,6 +57,9 @@ BLOG9_DESCRIPTION = "ChatGPTでのMIDI制作は単調でファイル制限にも
 BLOG10_TITLE = "マンガ・アニメ編｜こんな世界を考えた作者がすごい！『タテの国』"
 BLOG10_PERMALINK = "recommended-manga-anime-001-tate-no-kuni.html"
 BLOG10_DESCRIPTION = "田中空さんの漫画『タテの国』を紹介。天空から下界へと縦に伸びる独特な世界の発想に驚かされた作品。"
+BLOG11_TITLE = "録画番組は我が家の財産！DIGAとRECBOXで作る保存環境"
+BLOG11_PERMALINK = "marutoku-recbox-diga.html"
+BLOG11_DESCRIPTION = "DIGA 2台とプライベート・ビエラ、RECBOXを使って録画番組を保存・整理し、DIGAから直接再生している我が家の録画環境を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -69,6 +73,7 @@ ARTICLES = [
     {"title": BLOG8_TITLE, "permalink": BLOG8_PERMALINK, "part": "丸得情報｜第1回", "description": BLOG8_DESCRIPTION, "published_date": "2026-11-27"},
     {"title": BLOG9_TITLE, "permalink": BLOG9_PERMALINK, "part": "AIとやってみる｜音楽編", "description": BLOG9_DESCRIPTION, "published_date": "2026-11-27"},
     {"title": BLOG10_TITLE, "permalink": BLOG10_PERMALINK, "part": "たかのおすすめ｜漫画", "description": BLOG10_DESCRIPTION, "published_date": "2026-11-30"},
+    {"title": BLOG11_TITLE, "permalink": BLOG11_PERMALINK, "part": "丸得情報｜第2回", "description": BLOG11_DESCRIPTION, "published_date": "2026-12-01"},
 ]
 SERIES_ARTICLES = ARTICLES[:4]
 
@@ -289,7 +294,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -309,6 +314,7 @@ blog5_html = BLOG5_SOURCE.read_text(encoding="utf-8")
 blog6_html = BLOG6_SOURCE.read_text(encoding="utf-8")
 blog7_html = BLOG7_SOURCE.read_text(encoding="utf-8")
 blog10_html = BLOG10_SOURCE.read_text(encoding="utf-8")
+blog11_html = BLOG11_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -688,7 +694,27 @@ robots_txt = "User-agent: *\nAllow: /\n\nSitemap: https://takalenny-blip.github.
 (DIST / "index.html").write_text(home, encoding="utf-8")
 # The canonical article is written after article_variant adds the shared article navigation.
 
+COMMON_NOTE_URL = "https://note.com/gifted_iris4353/n/n51d89ed6146c"
+COMMON_NOTE_LABEL = "AIと一緒に作る！自分専用のAI作業環境構築ガイド（note）"
+
+
+def ensure_common_collaboration_footer(body_html):
+    """Append the shared AI-collaboration note CTA when an article lacks it."""
+    if COMMON_NOTE_URL in body_html:
+        return body_html
+    footer = (
+        '<h2>AIとの協働を、もっと続けていくために</h2>'
+        '<p>このブログの記事は、テーマや内容は違っていても、AIと相談しながら一緒に作っている。'
+        'この記事も、AIと相談しながら情報を整理し、考えを形にしてきた記録のひとつだ。</p>'
+        '<p>AIと一緒に調べ、考え、試しながら、自分にできることを増やしていく。'
+        'そのための作業環境づくりについては、こちらのnote記事で紹介している。</p>'
+        f'<p><a href="{COMMON_NOTE_URL}">{COMMON_NOTE_LABEL}</a></p>'
+    )
+    return body_html.rstrip() + "\\n\\n" + footer
+
+
 def article_variant(base_page, title, permalink, body_html):
+    body_html = ensure_common_collaboration_footer(body_html)
     series_banner = (
         render_ai_try_series_banner(permalink)
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK)
@@ -711,6 +737,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG8_PERMALINK: "丸得情報｜第1回",
         BLOG9_PERMALINK: "AIとやってみる｜音楽編",
         BLOG10_PERMALINK: "たかのおすすめ｜漫画",
+        BLOG11_PERMALINK: "丸得情報｜第2回",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -729,6 +756,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG8_PERMALINK: BLOG8_DESCRIPTION,
         BLOG9_PERMALINK: BLOG9_DESCRIPTION,
         BLOG10_PERMALINK: BLOG10_DESCRIPTION,
+        BLOG11_PERMALINK: BLOG11_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -782,6 +810,7 @@ blog8_body = render_blog8_markdown(blog8_markdown)
 page8 = article_variant(page, BLOG8_TITLE, BLOG8_PERMALINK, blog8_body)
 page9 = article_variant(page, BLOG9_TITLE, BLOG9_PERMALINK, blog9_body)
 page10 = article_variant(page, BLOG10_TITLE, BLOG10_PERMALINK, blog10_html)
+page11 = article_variant(page, BLOG11_TITLE, BLOG11_PERMALINK, blog11_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -792,6 +821,7 @@ page10 = article_variant(page, BLOG10_TITLE, BLOG10_PERMALINK, blog10_html)
 (DIST / BLOG8_PERMALINK).write_text(page8, encoding="utf-8")
 (DIST / BLOG9_PERMALINK).write_text(page9, encoding="utf-8")
 (DIST / BLOG10_PERMALINK).write_text(page10, encoding="utf-8")
+(DIST / BLOG11_PERMALINK).write_text(page11, encoding="utf-8")
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
@@ -1141,7 +1171,7 @@ build_collection_page(
     "丸得情報",
     "marutoku.html",
     "電気料金や家庭の節約など、暮らしに役立つ情報を紹介する記事一覧。",
-    [item for item in ARTICLES if item["permalink"] == BLOG8_PERMALINK],
+    [item for item in ARTICLES if item["permalink"] in (BLOG8_PERMALINK, BLOG11_PERMALINK)],
     "電気料金や家庭の節約など、実際に試したことや暮らしに役立つ情報を紹介します。",
 )
 
@@ -1361,4 +1391,5 @@ print(f"built {DIST / BLOG6_PERMALINK}")
 print(f"built {DIST / BLOG7_PERMALINK}")
 print(f"built {DIST / BLOG8_PERMALINK}")
 print(f"built {DIST / BLOG10_PERMALINK}")
+print(f"built {DIST / BLOG11_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")
