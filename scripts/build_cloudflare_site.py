@@ -706,7 +706,7 @@ def ensure_common_collaboration_footer(body_html):
 
     # Remove the older BLOG-0004 CTA section before appending the shared block.
     body_html = re.sub(
-        r'<section\\b[^>]*class=["\\']note-guide["\\'][^>]*>.*?</section>',
+        r'<section\b[^>]*class=["\']note-guide["\'][^>]*>.*?</section>',
         "",
         body_html,
         flags=re.DOTALL,
@@ -719,9 +719,9 @@ def ensure_common_collaboration_footer(body_html):
             r'もっと深く楽しみたい方へ)[^<]*</h[23]>'
         )
         note_link_paragraph = (
-            r'<p>\\s*<a\\b[^>]*href=["\\']'
+            r'<p>\s*<a\b[^>]*href=["\']'
             + re.escape(COMMON_NOTE_URL)
-            + r'["\\'][^>]*>.*?</a>\\s*</p>'
+            + r'["\'][^>]*>.*?</a>\s*</p>'
         )
         body_html = re.sub(
             legacy_heading + r'.*?' + note_link_paragraph,
@@ -734,9 +734,9 @@ def ensure_common_collaboration_footer(body_html):
     # BLOG-0005 already has the common heading; normalize only its link label.
     if COMMON_NOTE_URL in body_html:
         anchor_pattern = (
-            r'(<a\\b[^>]*href=["\\']'
+            r'(<a\b[^>]*href=["\']'
             + re.escape(COMMON_NOTE_URL)
-            + r'["\\'][^>]*>).*?(</a>)'
+            + r'["\'][^>]*>).*?(</a>)'
         )
         body_html = re.sub(
             anchor_pattern,
@@ -755,7 +755,7 @@ def ensure_common_collaboration_footer(body_html):
         'そのための作業環境づくりについては、こちらのnote記事で紹介している。</p>'
         + f'<p><a href="{COMMON_NOTE_URL}">{COMMON_NOTE_LABEL}</a></p>'
     )
-    return body_html.rstrip() + "\\n\\n" + footer
+    return body_html.rstrip() + "\n\n" + footer
 
 def article_variant(base_page, title, permalink, body_html):
     body_html = ensure_common_collaboration_footer(body_html)
