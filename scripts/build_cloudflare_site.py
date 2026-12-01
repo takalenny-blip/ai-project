@@ -699,19 +699,63 @@ COMMON_NOTE_LABEL = "AIと一緒に作る！自分専用のAI作業環境構築�
 
 
 def ensure_common_collaboration_footer(body_html):
-    """Append the shared AI-collaboration note CTA when an article lacks it."""
-    if COMMON_NOTE_URL in body_html:
+    """Normalize every article's final AI-collaboration CTA to the shared note guide."""
+    heading = '<h2>AIとの協働を、もっと続けていくために</h2>'
+    if COMMON_NOTE_URL in body_html and heading in body_html and COMMON_NOTE_LABEL in body_html:
         return body_html
-    footer = (
-        '<h2>AIとの協働を、もっと続けていくために</h2>'
-        '<p>このブログの記事は、テーマや内容は違っていても、AIと相談しながら一緒に作っている。'
-        'この記事も、AIと相談しながら情報を整理し、考えを形にしてきた記録のひとつだ。</p>'
-        '<p>AIと一緒に調べ、考え、試しながら、自分にできることを増やしていく。'
-        'そのための作業環境づくりについては、こちらのnote記事で紹介している。</p>'
-        f'<p><a href="{COMMON_NOTE_URL}">{COMMON_NOTE_LABEL}</a></p>'
-    )
-    return body_html.rstrip() + "\n\n" + footer
 
+    # Remove the older BLOG-0004 CTA section before appending the shared block.
+    body_html = re.sub(
+        r'<section\\b[^>]*class=["\\']note-guide["\\'][^>]*>.*?</section>',
+        "",
+        body_html,
+        flags=re.DOTALL,
+    )
+
+    # Replace legacy CTA blocks whose headings differed from the common heading.
+    if COMMON_NOTE_URL in body_html:
+        legacy_heading = (
+            r'<h[23][^>]*>[^<]*(?:AIと一緒に、できることを増やしたい方へ|'
+            r'もっと深く楽しみたい方へ)[^<]*</h[23]>'
+        )
+        note_link_paragraph = (
+            r'<p>\\s*<a\\b[^>]*href=["\\']'
+            + re.escape(COMMON_NOTE_URL)
+            + r'["\\'][^>]*>.*?</a>\\s*</p>'
+        )
+        body_html = re.sub(
+            legacy_heading + r'.*?' + note_link_paragraph,
+            "",
+            body_html,
+            count=1,
+            flags=re.DOTALL,
+        )
+
+    # BLOG-0005 already has the common heading; normalize only its link label.
+    if COMMON_NOTE_URL in body_html:
+        anchor_pattern = (
+            r'(<a\\b[^>]*href=["\\']'
+            + re.escape(COMMON_NOTE_URL)
+            + r'["\\'][^>]*>).*?(</a>)'
+        )
+        body_html = re.sub(
+            anchor_pattern,
+            lambda match: match.group(1) + COMMON_NOTE_LABEL + match.group(2),
+            body_html,
+            count=1,
+        )
+        if heading in body_html:
+            return body_html
+
+    footer = (
+        heading
+        + '<p>このブログの記事は、テーマや内容は違っていても、AIと相談しながら一緒に作っている。'
+        'この記事も、AIと相談しながら情報を整理し、考えを形にしてきた記録のひとつだ。</p>'
+        + '<p>AIと一緒に調べ、考え、試しながら、自分にできることを増やしていく。'
+        'そのための作業環境づくりについては、こちらのnote記事で紹介している。</p>'
+        + f'<p><a href="{COMMON_NOTE_URL}">{COMMON_NOTE_LABEL}</a></p>'
+    )
+    return body_html.rstrip() + "\\n\\n" + footer
 
 def article_variant(base_page, title, permalink, body_html):
     body_html = ensure_common_collaboration_footer(body_html)
