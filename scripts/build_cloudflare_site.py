@@ -17,6 +17,7 @@ BLOG8_SOURCE = ROOT / "docs/企画/BLOG-0008/BLOG-0008_本文_作業稿.md"
 BLOG9_SOURCE = ROOT / "docs/企画/BLOG-0009/BLOG-0009_本文_作業稿.md"
 BLOG10_SOURCE = ROOT / "docs/企画/BLOG-0010/BLOG-0010_GitHub_Pages用.html"
 BLOG11_SOURCE = ROOT / "docs/企画/BLOG-0011/BLOG-0011_GitHub_Pages用.html"
+BLOG12_SOURCE = ROOT / "docs/企画/BLOG-0012/BLOG-0012_GitHub_Pages用.md"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -60,6 +61,9 @@ BLOG10_DESCRIPTION = "田中空さんの漫画『タテの国』を紹介。天�
 BLOG11_TITLE = "録画番組は我が家の財産！DIGAとRECBOXで作る保存環境"
 BLOG11_PERMALINK = "marutoku-recbox-diga.html"
 BLOG11_DESCRIPTION = "DIGA 2台とプライベート・ビエラ、RECBOXを使って録画番組を保存・整理し、DIGAから直接再生している我が家の録画環境を紹介する。"
+BLOG12_TITLE = "AIとやってみる｜ブログにお問い合わせフォームを設置してみた"
+BLOG12_PERMALINK = "ai-try-contact-form.html"
+BLOG12_DESCRIPTION = "コメント欄の導入を検討して断念し、Tallyでお問い合わせフォームを作成。GitHub Pagesへの設置、表示調整、送信テストまで、AIと一緒に進めた記録。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -74,6 +78,7 @@ ARTICLES = [
     {"title": BLOG9_TITLE, "permalink": BLOG9_PERMALINK, "part": "AIとやってみる｜音楽編", "description": BLOG9_DESCRIPTION, "published_date": "2026-11-27"},
     {"title": BLOG10_TITLE, "permalink": BLOG10_PERMALINK, "part": "たかのおすすめ｜漫画", "description": BLOG10_DESCRIPTION, "published_date": "2026-11-30"},
     {"title": BLOG11_TITLE, "permalink": BLOG11_PERMALINK, "part": "丸得情報｜第2回", "description": BLOG11_DESCRIPTION, "published_date": "2026-12-01"},
+    {"title": BLOG12_TITLE, "permalink": BLOG12_PERMALINK, "part": "AIとやってみる｜ブログ運営編", "description": BLOG12_DESCRIPTION, "published_date": "2026-12-02"},
 ]
 SERIES_ARTICLES = ARTICLES[:4]
 
@@ -141,6 +146,7 @@ def render_manga_recommendation_banner():
 def render_ai_try_series_banner(current_permalink=None):
     novel_current = ' aria-current="page"' if current_permalink in (BLOG5_PERMALINK, BLOG5_LIST_PERMALINK) else ""
     music_current = ' aria-current="page"' if current_permalink in (BLOG9_PERMALINK, BLOG9_LIST_PERMALINK) else ""
+    contact_current = ' aria-current="page"' if current_permalink == BLOG12_PERMALINK else ""
     return f"""<section class="series-banner" aria-labelledby="ai-try-series-title">
   <div class="series-banner-inner">
     <p class="series-kicker">AIとやってみる</p>
@@ -150,6 +156,7 @@ def render_ai_try_series_banner(current_permalink=None):
       <a class="series-link" href="ai-try.html">シリーズの入口</a>
       <a class="series-link"{novel_current} href="{BLOG5_LIST_PERMALINK}">小説編</a>
       <a class="series-link"{music_current} href="{BLOG9_LIST_PERMALINK}">音楽編</a>
+      <a class="series-link"{contact_current} href="{BLOG12_PERMALINK}">ブログ運営編</a>
       <a class="series-link series-link-all" href="articles.html">すべての記事</a>
     </nav>
   </div>
@@ -295,7 +302,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -316,6 +323,8 @@ blog6_html = BLOG6_SOURCE.read_text(encoding="utf-8")
 blog7_html = BLOG7_SOURCE.read_text(encoding="utf-8")
 blog10_html = BLOG10_SOURCE.read_text(encoding="utf-8")
 blog11_html = BLOG11_SOURCE.read_text(encoding="utf-8")
+blog12_markdown = BLOG12_SOURCE.read_text(encoding="utf-8")
+blog12_body = render_blog8_markdown(blog12_markdown)
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -777,6 +786,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG9_PERMALINK: "AIとやってみる｜音楽編",
         BLOG10_PERMALINK: "たかのおすすめ｜漫画",
         BLOG11_PERMALINK: "丸得情報｜第2回",
+        BLOG12_PERMALINK: "AIとやってみる｜ブログ運営編",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -796,6 +806,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG9_PERMALINK: BLOG9_DESCRIPTION,
         BLOG10_PERMALINK: BLOG10_DESCRIPTION,
         BLOG11_PERMALINK: BLOG11_DESCRIPTION,
+        BLOG12_PERMALINK: BLOG12_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -850,6 +861,7 @@ page8 = article_variant(page, BLOG8_TITLE, BLOG8_PERMALINK, blog8_body)
 page9 = article_variant(page, BLOG9_TITLE, BLOG9_PERMALINK, blog9_body)
 page10 = article_variant(page, BLOG10_TITLE, BLOG10_PERMALINK, blog10_html)
 page11 = article_variant(page, BLOG11_TITLE, BLOG11_PERMALINK, blog11_html)
+page12 = article_variant(page, BLOG12_TITLE, BLOG12_PERMALINK, blog12_body)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -861,6 +873,7 @@ page11 = article_variant(page, BLOG11_TITLE, BLOG11_PERMALINK, blog11_html)
 (DIST / BLOG9_PERMALINK).write_text(page9, encoding="utf-8")
 (DIST / BLOG10_PERMALINK).write_text(page10, encoding="utf-8")
 (DIST / BLOG11_PERMALINK).write_text(page11, encoding="utf-8")
+(DIST / BLOG12_PERMALINK).write_text(page12, encoding="utf-8")
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
@@ -1151,10 +1164,11 @@ build_collection_page(
     "ai-try.html",
     "AIと一緒に創作や新しいことに挑戦した記録。",
     [],
-    "AIと一緒に試し、考え、形にしていく過程を記録するシリーズです。小説編と音楽編を公開しています。",
+    "AIと一緒に試し、考え、形にしていく過程を記録するシリーズです。小説編・音楽編・ブログ運営編を公開しています。",
     [
         ("小説編", "マンガ制作から小説の完成まで、AIとの創作の試行錯誤を記録。", BLOG5_LIST_PERMALINK),
         ("音楽編", "ChatGPTで設計し、Geminiでオリジナル曲を生成した体験。", BLOG9_LIST_PERMALINK),
+        ("ブログ運営編", "コメント欄を検討し、AIと相談しながらお問い合わせフォームを設置した記録。", BLOG12_PERMALINK),
     ],
 )
 
@@ -1461,4 +1475,5 @@ print(f"built {DIST / BLOG7_PERMALINK}")
 print(f"built {DIST / BLOG8_PERMALINK}")
 print(f"built {DIST / BLOG10_PERMALINK}")
 print(f"built {DIST / BLOG11_PERMALINK}")
+print(f"built {DIST / BLOG12_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")
