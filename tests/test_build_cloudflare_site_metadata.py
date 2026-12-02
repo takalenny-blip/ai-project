@@ -28,6 +28,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "github-ai-conversation.html": "AIとのやりとりをGitHubに残し、現在状態や作業の進み具合を管理する仕組みを作った経験。会話を保存するだけでなく、あとから再開できる形に整えていく過程を紹介する。",
             "ai-trial-and-record.html": "AIと一緒に試し、結果や失敗を確かめ、経験を記録して次の作業につなげる。ブログ制作や古いPCの再活用、GitHubでの作業管理を通して学んだ、AIとの付き合い方を紹介する。",
             "ai-try-music-001.html": "ChatGPTで音楽の方向性や構成、生成指示文を考え、Geminiでオリジナル曲『Piston and Steel』を完成させた制作体験。",
+            "ai-try-contact-form.html": "コメント欄の導入を検討して断念し、Tallyでお問い合わせフォームを作成。GitHub Pagesへの設置、表示調整、送信テストまで、AIと一緒に進めた記録。",
         }
         self.assertIn(
             f'<meta name="description" content="{expected_descriptions[permalink]}">',
@@ -121,11 +122,31 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "総括・実践ガイドのご案内｜AIを使うなら、会話だけで終わらせない。試行錯誤から学んだこと",
         )
 
+    def test_blog_0012_metadata_matches_its_own_url_and_title(self):
+        self.assert_article_metadata(
+            "ai-try-contact-form.html",
+            "AIとやってみる｜ブログにお問い合わせフォームを設置してみた",
+        )
+
     def test_blog_0009_metadata_matches_its_own_url_and_title(self):
         self.assert_article_metadata(
             "ai-try-music-001.html",
             "AIとやってみる 音楽編｜ChatGPTとGeminiでオリジナル曲を作ってみた",
         )
+
+
+    def test_blog_0012_contact_form_article_content_and_navigation(self):
+        html = (DIST / "ai-try-contact-form.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>AIとやってみる｜ブログにお問い合わせフォームを設置してみた</h1>", html)
+        self.assertIn("Ziscus", html)
+        self.assertIn("Tally", html)
+        self.assertIn("Fair Use Policyの範囲内", html)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/contact.html"', html)
+        self.assertIn("名前とE-mailを任意項目に変更", html)
+        self.assertIn("問い合わせを公開したい場合も、投稿者の許可なく公開することはしない", html)
+        self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
+        self.assertIn('href="ai-try.html">シリーズの入口</a>', html)
+        self.assertIn('aria-current="page" href="ai-try-contact-form.html">ブログ運営編</a>', html)
 
     def test_blog_0009_embeds_the_audio_and_describes_the_chatgpt_to_gemini_pivot(self):
         html = (DIST / "ai-try-music-001.html").read_text(encoding="utf-8")
@@ -141,6 +162,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         html = (DIST / "ai-try.html").read_text(encoding="utf-8")
         self.assertIn(">小説編</span>", html)
         self.assertIn(">音楽編</span>", html)
+        self.assertIn(">ブログ運営編</span>", html)
+        self.assertIn('href="ai-try-contact-form.html"', html)
         self.assertIn('href="ai-try-novel.html"', html)
         self.assertIn('href="ai-try-music.html"', html)
         self.assertNotIn('href="manga-to-novel-with-ai.html"', html)
@@ -169,6 +192,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "github-ai-conversation.html": ("article", "BlogPosting"),
             "ai-trial-and-record.html": ("article", "BlogPosting"),
             "ai-try-music-001.html": ("article", "BlogPosting"),
+            "ai-try-contact-form.html": ("article", "BlogPosting"),
             "ai-try-novel.html": ("website", "WebPage"),
             "ai-try-music.html": ("website", "WebPage"),
             "about.html": ("website", "AboutPage"),
@@ -261,6 +285,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             f"{BASE_URL}/github-ai-conversation.html",
             f"{BASE_URL}/ai-trial-and-record.html",
             f"{BASE_URL}/ai-try-music-001.html",
+            f"{BASE_URL}/ai-try-contact-form.html",
             f"{BASE_URL}/about.html",
             f"{BASE_URL}/contact.html",
             f"{BASE_URL}/privacy.html",
@@ -299,6 +324,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-trial-and-record.html",
             "about.html",
             "contact.html",
+            "ai-try-contact-form.html",
             "privacy.html",
             "sitemap.html",
         ):
