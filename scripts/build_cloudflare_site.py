@@ -492,10 +492,10 @@ home = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>たか’sブログ</title>
-<meta name="description" content="AI環境構築とAIとの創作。AIと試行錯誤しながら取り組んだ経験や成果を記録するブログです。">
+<meta name="description" content="自分が興味を持ったこと、実際に試したこと、好きなもの、日々の暮らしの中で気づいたことを記録するブログです。AIとの創作や実験、音楽・映画・漫画の紹介、暮らしに役立つ情報など、成功も失敗も含めて、自分の経験を残していきます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="たか’sブログ">
-<meta property="og:description" content="AI環境構築とAIとの創作。AIと試行錯誤しながら取り組んだ経験や成果を記録するブログです。">
+<meta property="og:description" content="自分が興味を持ったこと、実際に試したこと、好きなもの、日々の暮らしの中で気づいたことを記録するブログです。AIとの創作や実験、音楽・映画・漫画の紹介、暮らしに役立つ情報など、成功も失敗も含めて、自分の経験を残していきます。">
 <meta property="og:url" content="https://takalenny-blip.github.io/ai-project/">
 <meta property="og:image" content="https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg">
 <meta property="og:image:alt" content="たか’sブログのサイトバナー">
@@ -606,7 +606,7 @@ body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-s
 <main class="home-main">
   <section class="home-intro">
     <h1>たか’sブログ</h1>
-    <p>AIとの実践を軸に、創作や暮らしの中で試したこと、心に残った作品を記録しています。成功だけでなく、試行錯誤や判断の過程も紹介します。</p>
+    <p>自分が興味を持ったこと、実際に試したこと、好きなもの、日々の暮らしの中で気づいたことを記録するブログです。AIとの創作や実験、音楽・映画・漫画の紹介、暮らしに役立つ情報など、成功も失敗も含めて、自分の経験を残していきます。</p>
   </section>
   <section class="home-group" aria-labelledby="home-ai-title">
     <h2 class="home-group-title" id="home-ai-title">AIと取り組んだこと</h2>
