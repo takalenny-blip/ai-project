@@ -764,7 +764,7 @@ def article_variant(base_page, title, permalink, body_html):
     body_html = ensure_common_collaboration_footer(body_html)
     series_banner = (
         render_ai_try_series_banner(permalink)
-        if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK)
+        if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
         else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK)
