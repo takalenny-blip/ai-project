@@ -1229,7 +1229,7 @@ build_static_page(
 <p>記事の感想、ご質問、ご意見、ご連絡などがありましたら、こちらのフォームからお送りください。</p>
 <p>お名前とメールアドレスは任意です。返信を希望する場合は、メールアドレスをご記入ください。</p>
 <iframe
-  data-tally-src="https://tally.so/embed/zEDq1M?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+  data-tally-src="https://tally.so/embed/zEDq1M?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1"
   loading="lazy"
   width="100%"
   height="500"
