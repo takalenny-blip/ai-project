@@ -370,7 +370,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
 
     def test_homepage_groups_entry_cards_and_shows_recent_publication_dates(self):
         home = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertIn("AIとの実践を軸に", home)
+        self.assertIn("自分が興味を持ったこと、実際に試したこと、好きなもの、日々の暮らしの中で気づいたことを記録するブログです。AIとの創作や実験、音楽・映画・漫画の紹介、暮らしに役立つ情報など、成功も失敗も含めて、自分の経験を残していきます。", home)
         self.assertIn('<h2 class="home-group-title" id="home-ai-title">AIと取り組んだこと</h2>', home)
         self.assertIn('<h2 class="home-group-title" id="home-life-title">好きなもの・暮らしの実体験</h2>', home)
         self.assertIn('href="ai-environment.html"', home)
