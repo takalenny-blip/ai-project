@@ -357,6 +357,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/contact.html">', contact)
         self.assertIn('data-tally-src="https://tally.so/embed/zEDq1M?', contact)
         self.assertIn("Tallyに送信され", privacy)
+        self.assertIn("SendGrid", privacy)
         self.assertIn('href="contact.html">お問い合わせ｜たか’sブログ</a>', sitemap)
         self.assertIn('href="about.html">ブログについて｜たか’sブログ</a>', sitemap)
         self.assertIn('href="privacy.html">プライバシーポリシー｜たか’sブログ</a>', sitemap)
