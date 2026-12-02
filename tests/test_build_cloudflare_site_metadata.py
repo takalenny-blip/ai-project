@@ -146,7 +146,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("問い合わせを公開したい場合も、投稿者の許可なく公開することはしない", html)
         self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
         self.assertIn('href="ai-try.html">シリーズの入口</a>', html)
-        self.assertIn('href="ai-try-contact-form.html" aria-current="page">ブログ運営編</a>', html)
+        self.assertIn('aria-current="page" href="ai-try-contact-form.html">ブログ運営編</a>', html)
 
     def test_blog_0009_embeds_the_audio_and_describes_the_chatgpt_to_gemini_pivot(self):
         html = (DIST / "ai-try-music-001.html").read_text(encoding="utf-8")
