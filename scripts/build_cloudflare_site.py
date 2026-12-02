@@ -181,6 +181,7 @@ def render_footer():
     <a href="./">トップページ</a> ·
     <a href="sitemap.html">記事一覧</a> ·
     <a href="about.html">ブログについて</a> ·
+    <a href="contact.html">お問い合わせ</a> ·
     <a href="privacy.html">プライバシーポリシー</a>
   </nav>
   <p>たか’sブログ</p>
@@ -636,7 +637,7 @@ body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-s
       </a>
     </nav>
   </section>
-  <p class="home-all-link"><a href="articles.html">すべての記事を新着順で見る →</a></p>
+  <p class="home-all-link"><a href="articles.html">すべての記事を新着順で見る →</a> · <a href="contact.html">お問い合わせ</a></p>
   <section class="home-recent" aria-labelledby="home-recent-title">
     <h2 class="home-recent-title" id="home-recent-title">新着記事</h2>
     <div class="home-recent-list">{home_recent_cards}</div>
@@ -1221,10 +1222,31 @@ build_static_page(
     "<p>このブログでは、AIとのやりとりをきっかけに生まれた試行錯誤や、そこから得た経験を記録しています。</p><p>完成した結果だけでなく、うまくいかなかったことや、考えが変わっていく過程も残していきます。</p>",
 )
 build_static_page(
+    "お問い合わせ",
+    "contact.html",
+    "たか’sブログへのご質問・ご意見などをお送りいただけます。",
+    """<p>ブログをご覧いただきありがとうございます。</p>
+<p>記事の感想、ご質問、ご意見、ご連絡などがありましたら、こちらのフォームからお送りください。</p>
+<p>お名前とメールアドレスは任意です。返信を希望する場合は、メールアドレスをご記入ください。</p>
+<iframe
+  data-tally-src="https://tally.so/embed/zEDq1M?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+  loading="lazy"
+  width="100%"
+  height="500"
+  frameborder="0"
+  marginheight="0"
+  marginwidth="0"
+  title="たか’sブログ｜お問い合わせ"
+></iframe>
+<script>
+var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}
+</script>""",
+)
+build_static_page(
     "プライバシーポリシー",
     "privacy.html",
     "たか’sブログにおける個人情報と外部サービスの取扱いについて。",
-    "<p>このサイトには、現時点で問い合わせフォームやコメント投稿機能を設けていません。</p><p>サイトの閲覧に伴い、ホスティングサービスなどの提供元が技術的なアクセス情報を処理する場合があります。サービス側での情報の取扱いについては、それぞれの提供元が公開する方針をご確認ください。</p><p>記事から外部サイトへ移動した場合、そのサイトでの情報の取扱いは移動先の方針に従います。</p><p>個人情報を収集する機能や外部サービスを追加した場合は、このページの記載を見直します。</p>",
+    "<p>当サイトでは、お問い合わせを受け付けるため、Tally（Tally BV）が提供するフォームを利用しています。</p><p>フォームに入力されたお名前、メールアドレス、お問い合わせ内容はTallyに送信され、お問い合わせへの対応や必要な返信のために利用します。お名前とメールアドレスは任意ですが、返信を希望する場合はメールアドレスをご記入ください。</p><p>フォームの回答データはTallyのサービス上で処理・保存されます。Tallyは、フォーム作成者が回答データを管理し、Tallyはフォーム作成者に代わってデータを保存すると説明しています。詳しくは<a href=\"https://tally.so/help/gdpr\" target=\"_blank\" rel=\"noopener noreferrer\">Tallyのプライバシー・GDPRに関する説明</a>をご確認ください。</p><p>お問い合わせには、パスワードなどの秘密情報や、問い合わせの目的に関係のない機微な個人情報を入力しないでください。</p><p>送信された内容は、お問い合わせへの対応に必要な範囲で管理し、不要になったものは削除します。</p><p>サイトの閲覧に伴い、GitHub Pagesなどのホスティングサービスが技術的なアクセス情報を処理する場合があります。記事から外部サイトへ移動した場合、そのサイトでの情報の取扱いは移動先の方針に従います。</p>",
 )
 build_static_page(
     "すべての記事（新着順）",
