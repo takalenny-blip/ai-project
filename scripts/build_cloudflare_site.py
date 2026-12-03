@@ -332,7 +332,7 @@ blog12_markdown = BLOG12_SOURCE.read_text(encoding="utf-8")
 blog12_body = render_blog8_markdown(blog12_markdown)
 blog13_markdown = BLOG13_SOURCE.read_text(encoding="utf-8")
 # The shared note-guide footer is appended centrally by article_variant().
-blog13_markdown = re.split(r"\\n---\\s*\\n\\n## AIとの協働を、もっと続けていくために\\s*\\n", blog13_markdown, maxsplit=1)[0]
+blog13_markdown = blog13_markdown.split("\\n---\\n\\n## AIとの協働を、もっと続けていくために", 1)[0]
 blog13_body = render_blog8_markdown(blog13_markdown)
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
