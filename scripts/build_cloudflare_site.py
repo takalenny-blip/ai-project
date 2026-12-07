@@ -88,7 +88,7 @@ ARTICLES = [
     {"title": BLOG11_TITLE, "permalink": BLOG11_PERMALINK, "part": "丸得情報｜第2回", "description": BLOG11_DESCRIPTION, "published_date": "2026-12-01"},
     {"title": BLOG12_TITLE, "permalink": BLOG12_PERMALINK, "part": "AIとやってみる｜ブログ運営編", "description": BLOG12_DESCRIPTION, "published_date": "2026-12-02"},
     {"title": BLOG13_TITLE, "permalink": BLOG13_PERMALINK, "part": "丸得情報｜第3回", "description": BLOG13_DESCRIPTION, "published_date": "2026-12-03"},
-    {"title": BLOG14_TITLE, "permalink": BLOG14_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第1回", "description": BLOG14_DESCRIPTION},
+    {"title": BLOG14_TITLE, "permalink": BLOG14_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第1回", "description": BLOG14_DESCRIPTION, "published_date": "2026-12-07"},
 ]
 SERIES_ARTICLES = ARTICLES[:4]
 
