@@ -103,6 +103,9 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_save_pr_progress_gate_workflow.py' -v
           python3 -m unittest scripts.test_check_duplicate_direct_chat scripts.test_check_save_request_category scripts.test_check_save_backlog -v
 
+      - name: Run BLOG-0014 site build regression test
+        run: python3 -m unittest discover -s tests -p 'test_build_cloudflare_site_metadata.py' -k blog_0014 -v
+
       - name: Verify historical direct-chat originals are unchanged
         env:
           EVENT_NAME: ${{ github.event_name }}
