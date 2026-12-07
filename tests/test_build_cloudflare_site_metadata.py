@@ -29,6 +29,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-trial-and-record.html": "AIと一緒に試し、結果や失敗を確かめ、経験を記録して次の作業につなげる。ブログ制作や古いPCの再活用、GitHubでの作業管理を通して学んだ、AIとの付き合い方を紹介する。",
             "ai-try-music-001.html": "ChatGPTで音楽の方向性や構成、生成指示文を考え、Geminiでオリジナル曲『Piston and Steel』を完成させた制作体験。",
             "ai-try-contact-form.html": "コメント欄の導入を検討して断念し、Tallyでお問い合わせフォームを作成。GitHub Pagesへの設置、表示調整、送信テストまで、AIと一緒に進めた記録。",
+            "marutoku-recbox-hdd-expansion-01.html": "RECBOX（HDL-AA4）の保存容量を増やすため、中古のSynology 12TB HDDと玄人志向のHDDケースを選び、購入するまでの経緯を紹介する。",
         }
         self.assertIn(
             f'<meta name="description" content="{expected_descriptions[permalink]}">',
@@ -87,6 +88,23 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn('<p class="part">第3章</p><h2>AIとのやりとりを「残るもの」にしていった</h2>', home)
         self.assertIn('<p class="part">総括・実践ガイド</p>', home)
         self.assertNotIn("{SERIES_TITLE}", home)
+
+    def test_blog_0014_recbox_hdd_article_and_affiliate_are_built(self):
+        permalink = "marutoku-recbox-hdd-expansion-01.html"
+        html = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn("<title>丸得情報｜RECBOXにHDD増設・第1回｜HDL-AA4に中古12TB HDDを導入する</title>", html)
+        self.assertIn('<p class="eyebrow">丸得情報｜RECBOXにHDD増設・第1回</p>', html)
+        self.assertIn("現在の使用量は約3.4TB", html)
+        self.assertIn("Synology HAT5300-12T", html)
+        self.assertIn("41,580円", html)
+        self.assertIn("a8mat=4BGTLL+7HPDTE+2HOM+BWGDT", html)
+        self.assertIn("https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/6698/00000009537498_a01.jpg?_ex=64x64", html)
+        self.assertIn("https://www17.a8.net/0.gif?a8mat=4BGTLL+7HPDTE+2HOM+BWGDT", html)
+        self.assertIn('href="marutoku-recbox-diga.html"', html)
+        self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
+        self.assertEqual(html.count("<h2>AIとの協働を、もっと続けていくために</h2>"), 1)
+        collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', collection)
 
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
@@ -286,6 +304,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             f"{BASE_URL}/ai-trial-and-record.html",
             f"{BASE_URL}/ai-try-music-001.html",
             f"{BASE_URL}/ai-try-contact-form.html",
+            f"{BASE_URL}/marutoku-recbox-hdd-expansion-01.html",
             f"{BASE_URL}/about.html",
             f"{BASE_URL}/contact.html",
             f"{BASE_URL}/privacy.html",
