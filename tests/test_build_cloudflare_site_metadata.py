@@ -93,6 +93,9 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         permalink = "marutoku-recbox-hdd-expansion-01.html"
         html = (DIST / permalink).read_text(encoding="utf-8")
         self.assertIn("<title>丸得情報｜RECBOXにHDD増設・第1回｜HDL-AA4に中古12TB HDDを導入する</title>", html)
+        disclosure = "※この記事には、楽天アフィリエイト広告が含まれています。"
+        self.assertIn(disclosure, html)
+        self.assertLess(html.index(disclosure), html.index("<h2>RECBOXの保存容量が足りなくなってきた</h2>"))
         self.assertIn('<p class="eyebrow">丸得情報｜RECBOXにHDD増設・第1回</p>', html)
         self.assertIn("現在の使用量は約3.4TB", html)
         self.assertIn("Synology HAT5300-12T", html)
