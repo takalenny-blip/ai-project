@@ -19,6 +19,7 @@ BLOG10_SOURCE = ROOT / "docs/企画/BLOG-0010/BLOG-0010_GitHub_Pages用.html"
 BLOG11_SOURCE = ROOT / "docs/企画/BLOG-0011/BLOG-0011_GitHub_Pages用.html"
 BLOG12_SOURCE = ROOT / "docs/企画/BLOG-0012/BLOG-0012_GitHub_Pages用.md"
 BLOG13_SOURCE = ROOT / "docs/企画/BLOG-0013/BLOG-0013_本文_作業稿.md"
+BLOG14_SOURCE = ROOT / "docs/企画/BLOG-0014/BLOG-0014_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -68,6 +69,9 @@ BLOG12_DESCRIPTION = "コメント欄の導入を検討して断念し、Tally�
 BLOG13_TITLE = "丸得情報・第3回｜長州産業の蓄電池、我が家の設定と使い方を調べてみた"
 BLOG13_PERMALINK = "marutoku-003-choshu-battery-settings.html"
 BLOG13_DESCRIPTION = "長州産業の蓄電池の取扱説明書とアプリ設定を照らし合わせ、グリーン・経済・安心モードの違いや、我が家の運用方法を整理した。"
+BLOG14_TITLE = "丸得情報｜RECBOXにHDD増設・第1回｜HDL-AA4に中古12TB HDDを導入する"
+BLOG14_PERMALINK = "marutoku-recbox-hdd-expansion-01.html"
+BLOG14_DESCRIPTION = "RECBOX（HDL-AA4）の保存容量を増やすため、中古のSynology 12TB HDDと玄人志向のHDDケースを選び、購入するまでの経緯を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -84,6 +88,7 @@ ARTICLES = [
     {"title": BLOG11_TITLE, "permalink": BLOG11_PERMALINK, "part": "丸得情報｜第2回", "description": BLOG11_DESCRIPTION, "published_date": "2026-12-01"},
     {"title": BLOG12_TITLE, "permalink": BLOG12_PERMALINK, "part": "AIとやってみる｜ブログ運営編", "description": BLOG12_DESCRIPTION, "published_date": "2026-12-02"},
     {"title": BLOG13_TITLE, "permalink": BLOG13_PERMALINK, "part": "丸得情報｜第3回", "description": BLOG13_DESCRIPTION, "published_date": "2026-12-03"},
+    {"title": BLOG14_TITLE, "permalink": BLOG14_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第1回", "description": BLOG14_DESCRIPTION},
 ]
 SERIES_ARTICLES = ARTICLES[:4]
 
@@ -307,7 +312,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -334,6 +339,7 @@ blog13_markdown = BLOG13_SOURCE.read_text(encoding="utf-8")
 # The shared note-guide footer is appended centrally by article_variant().
 blog13_markdown = blog13_markdown.split("\\n---\\n\\n## AIとの協働を、もっと続けていくために", 1)[0]
 blog13_body = render_blog8_markdown(blog13_markdown)
+blog14_html = BLOG14_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -673,7 +679,7 @@ home_recent_cards = "\n".join(
   <h3>{html_module.escape(item['title'])}</h3>
   <p>{html_module.escape(item['description'])}</p>
 </a>"""
-    for item in list(reversed(ARTICLES))[:3]
+    for item in [item for item in reversed(ARTICLES) if item.get("published_date")][:3]
 )
 home = home.replace('{home_recent_cards}', home_recent_cards)
 home = home.replace('{render_footer()}', render_footer())
@@ -776,7 +782,7 @@ def article_variant(base_page, title, permalink, body_html):
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
-        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK)
+        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK)
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
@@ -797,6 +803,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG11_PERMALINK: "丸得情報｜第2回",
         BLOG12_PERMALINK: "AIとやってみる｜ブログ運営編",
         BLOG13_PERMALINK: "丸得情報｜第3回",
+        BLOG14_PERMALINK: "丸得情報｜RECBOXにHDD増設・第1回",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -818,6 +825,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG11_PERMALINK: BLOG11_DESCRIPTION,
         BLOG12_PERMALINK: BLOG12_DESCRIPTION,
         BLOG13_PERMALINK: BLOG13_DESCRIPTION,
+        BLOG14_PERMALINK: BLOG14_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -874,6 +882,7 @@ page10 = article_variant(page, BLOG10_TITLE, BLOG10_PERMALINK, blog10_html)
 page11 = article_variant(page, BLOG11_TITLE, BLOG11_PERMALINK, blog11_html)
 page12 = article_variant(page, BLOG12_TITLE, BLOG12_PERMALINK, blog12_body)
 page13 = article_variant(page, BLOG13_TITLE, BLOG13_PERMALINK, blog13_body)
+page14 = article_variant(page, BLOG14_TITLE, BLOG14_PERMALINK, blog14_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -887,6 +896,7 @@ page13 = article_variant(page, BLOG13_TITLE, BLOG13_PERMALINK, blog13_body)
 (DIST / BLOG11_PERMALINK).write_text(page11, encoding="utf-8")
 (DIST / BLOG12_PERMALINK).write_text(page12, encoding="utf-8")
 (DIST / BLOG13_PERMALINK).write_text(page13, encoding="utf-8")
+(DIST / BLOG14_PERMALINK).write_text(page14, encoding="utf-8")
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
@@ -1237,7 +1247,7 @@ build_collection_page(
     "丸得情報",
     "marutoku.html",
     "電気料金や家庭の節約など、暮らしに役立つ情報を紹介する記事一覧。",
-    [item for item in ARTICLES if item["permalink"] in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK)],
+    [item for item in ARTICLES if item["permalink"] in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK)],
     "電気料金や家庭の節約など、実際に試したことや暮らしに役立つ情報を紹介します。",
 )
 
@@ -1490,4 +1500,5 @@ print(f"built {DIST / BLOG10_PERMALINK}")
 print(f"built {DIST / BLOG11_PERMALINK}")
 print(f"built {DIST / BLOG12_PERMALINK}")
 print(f"built {DIST / BLOG13_PERMALINK}")
+print(f"built {DIST / BLOG14_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")
