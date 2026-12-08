@@ -416,7 +416,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
                 )
                 self.assertIsNotNone(sidebar)
                 recent_section = re.search(
-                    r'<h2>最近の記事</h2>\\s*<ul>(.*?)</ul>',
+                    r'<h2>最近の記事</h2>\s*<ul>(.*?)</ul>',
                     sidebar.group(1),
                     re.DOTALL,
                 )
@@ -425,7 +425,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
                 self.assertEqual(recent_links, expected_recent)
                 self.assertEqual(len(recent_links), 5)
                 theme_section = re.search(
-                    r'<h2>テーマ別の記事</h2>\\s*<ul>(.*?)</ul>',
+                    r'<h2>テーマ別の記事</h2>\s*<ul>(.*?)</ul>',
                     sidebar.group(1),
                     re.DOTALL,
                 )
