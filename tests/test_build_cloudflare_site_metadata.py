@@ -390,6 +390,50 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             self.assertIn('href="privacy.html">プライバシーポリシー</a>', html)
             self.assertIn('aria-label="フッターナビゲーション"', html)
 
+    def test_sidebar_limits_recent_posts_and_exposes_theme_indexes(self):
+        expected_recent = [
+            "recommend-music-00002-trident-continue.html",
+            "marutoku-recbox-hdd-expansion-01.html",
+            "marutoku-003-choshu-battery-settings.html",
+            "ai-try-contact-form.html",
+            "marutoku-recbox-diga.html",
+        ]
+        expected_themes = [
+            "ai-environment.html",
+            "ai-try.html",
+            "marutoku.html",
+            "recommendations-music.html",
+            "recommendations-movie.html",
+            "recommendations-manga.html",
+        ]
+        for permalink in ("index.html", "marutoku-recbox-hdd-expansion-01.html"):
+            with self.subTest(permalink=permalink):
+                html = (DIST / permalink).read_text(encoding="utf-8")
+                sidebar = re.search(
+                    r'<nav class="sidebar-section" aria-label="記事を探す">(.*?)</nav>',
+                    html,
+                    re.DOTALL,
+                )
+                self.assertIsNotNone(sidebar)
+                recent_section = re.search(
+                    r'<h2>最近の記事</h2>\\s*<ul>(.*?)</ul>',
+                    sidebar.group(1),
+                    re.DOTALL,
+                )
+                self.assertIsNotNone(recent_section)
+                recent_links = re.findall(r'href="([^"]+)"', recent_section.group(1))
+                self.assertEqual(recent_links, expected_recent)
+                self.assertEqual(len(recent_links), 5)
+                theme_section = re.search(
+                    r'<h2>テーマ別の記事</h2>\\s*<ul>(.*?)</ul>',
+                    sidebar.group(1),
+                    re.DOTALL,
+                )
+                self.assertIsNotNone(theme_section)
+                theme_links = re.findall(r'href="([^"]+)"', theme_section.group(1))
+                self.assertEqual(theme_links, expected_themes)
+                self.assertIn('href="sitemap.html">記事一覧を見る</a>', sidebar.group(1))
+
     def test_article_navigation_has_curated_related_links_and_theme_indexes(self):
         expected_neighbors = {
             "ai-blog-start.html": (None, "vaio-p-again-and-beyond.html"),
