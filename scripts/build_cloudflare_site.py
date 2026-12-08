@@ -2,6 +2,7 @@
 """Build the GitHub Pages site and all configured article pages."""
 
 from pathlib import Path
+from datetime import date
 import html as html_module
 import json
 import re
@@ -93,8 +94,38 @@ ARTICLES = [
     {"title": BLOG12_TITLE, "permalink": BLOG12_PERMALINK, "part": "AIとやってみる｜ブログ運営編", "description": BLOG12_DESCRIPTION, "published_date": "2026-12-02"},
     {"title": BLOG13_TITLE, "permalink": BLOG13_PERMALINK, "part": "丸得情報｜第3回", "description": BLOG13_DESCRIPTION, "published_date": "2026-12-03"},
     {"title": BLOG14_TITLE, "permalink": BLOG14_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第1回", "description": BLOG14_DESCRIPTION, "published_date": "2026-12-07"},
-    {"title": BLOG15_TITLE, "permalink": BLOG15_PERMALINK, "part": "たかのおすすめ｜音楽", "description": BLOG15_DESCRIPTION},
+    {"title": BLOG15_TITLE, "permalink": BLOG15_PERMALINK, "part": "たかのおすすめ｜音楽", "description": BLOG15_DESCRIPTION, "published_date": "2026-12-08"},
 ]
+
+# The first six articles predate the publication-date field; their exact dates are
+# not backfilled without verified records. Every subsequent article must set it.
+LEGACY_ARTICLES_WITHOUT_PUBLICATION_DATE = {
+    BLOG1_PERMALINK,
+    BLOG2_PERMALINK,
+    PERMALINK,
+    BLOG4_PERMALINK,
+    BLOG5_PERMALINK,
+    BLOG6_PERMALINK,
+}
+for article in ARTICLES:
+    published_date = article.get("published_date")
+    if published_date is None:
+        if article["permalink"] not in LEGACY_ARTICLES_WITHOUT_PUBLICATION_DATE:
+            raise SystemExit(
+                f"missing published_date for article: {article['permalink']}"
+            )
+        continue
+    try:
+        parsed_date = date.fromisoformat(published_date)
+    except (TypeError, ValueError):
+        raise SystemExit(
+            f"invalid published_date for article: {article['permalink']}: {published_date}"
+        )
+    if parsed_date.isoformat() != published_date:
+        raise SystemExit(
+            f"published_date must use YYYY-MM-DD for article: {article['permalink']}"
+        )
+
 SERIES_ARTICLES = ARTICLES[:4]
 
 
