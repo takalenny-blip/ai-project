@@ -459,7 +459,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
                     self.assertIn("次の記事はありません", html)
 
                 related_match = re.search(
-                    r'<h2>あわせて読みたい</h2>\\s*<ul>(.*?)</ul>',
+                    r'<h2>あわせて読みたい</h2>\s*<ul>(.*?)</ul>',
                     html,
                     re.DOTALL,
                 )
