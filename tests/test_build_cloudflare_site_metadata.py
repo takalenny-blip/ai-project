@@ -25,7 +25,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         expected_descriptions = {
             "ai-blog-start.html": "AIとのやりとりからブログ制作の仕組みを考え始めた記録。Claudeのブラウザ操作をきっかけに、GeminiやPythonでの自動化、経験を記事として残す発想につながっていく。",
             "vaio-p-again-and-beyond.html": "VAIO Pをもう一度動かすためにDebianを導入し、環境を整えた記録。DIGA／DiMORAの番組予約情報を扱う自動化テストを通して、試行錯誤と次の発想を振り返る。",
-            "github-ai-conversation.html": "AIとのやりとりをGitHubに残し、現在状態や作業の進み具合を管理する仕組みを作った経験。会話を保存するだけでなく、あとから再開できる形に整えていく過程を紹介する。",
+            "github-ai-conversation.html": "AIとの会話をそのまま残したい。そんな思いからGitHubを共有場所として試し、保存漏れや確認ミスを経て、直チャットの保存や作業状態を確かめる仕組みを整えていった記録。AIと試行錯誤した過程を紹介する。",
             "ai-trial-and-record.html": "AIと一緒に試し、結果や失敗を確かめ、経験を記録して次の作業につなげる。ブログ制作や古いPCの再活用、GitHubでの作業管理を通して学んだ、AIとの付き合い方を紹介する。",
             "ai-try-music-001.html": "ChatGPTで音楽の方向性や構成、生成指示文を考え、Geminiでオリジナル曲『Piston and Steel』を完成させた制作体験。",
             "ai-try-contact-form.html": "コメント欄の導入を検討して断念し、Tallyでお問い合わせフォームを作成。GitHub Pagesへの設置、表示調整、送信テストまで、AIと一緒に進めた記録。",
