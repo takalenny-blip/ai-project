@@ -390,25 +390,90 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             self.assertIn('href="privacy.html">プライバシーポリシー</a>', html)
             self.assertIn('aria-label="フッターナビゲーション"', html)
 
-    def test_article_navigation_has_story_neighbors_and_related_links(self):
-        expected = {
+    def test_article_navigation_has_curated_related_links_and_theme_indexes(self):
+        expected_neighbors = {
             "ai-blog-start.html": (None, "vaio-p-again-and-beyond.html"),
             "vaio-p-again-and-beyond.html": ("ai-blog-start.html", "github-ai-conversation.html"),
             "github-ai-conversation.html": ("vaio-p-again-and-beyond.html", "ai-trial-and-record.html"),
-            "ai-trial-and-record.html": ("github-ai-conversation.html", None),
+            "ai-trial-and-record.html": ("github-ai-conversation.html", "manga-to-novel-with-ai.html"),
+            "manga-to-novel-with-ai.html": ("ai-trial-and-record.html", "recommend-music-00001-the-street-sliders.html"),
+            "recommend-music-00001-the-street-sliders.html": ("manga-to-novel-with-ai.html", "recommended-movies-00001-school-of-rock.html"),
+            "recommended-movies-00001-school-of-rock.html": ("recommend-music-00001-the-street-sliders.html", "marutoku-001-solar-battery-after-fit.html"),
+            "marutoku-001-solar-battery-after-fit.html": ("recommended-movies-00001-school-of-rock.html", "ai-try-music-001.html"),
+            "ai-try-music-001.html": ("marutoku-001-solar-battery-after-fit.html", "recommended-manga-anime-001-tate-no-kuni.html"),
+            "recommended-manga-anime-001-tate-no-kuni.html": ("ai-try-music-001.html", "marutoku-recbox-diga.html"),
+            "marutoku-recbox-diga.html": ("recommended-manga-anime-001-tate-no-kuni.html", "ai-try-contact-form.html"),
+            "ai-try-contact-form.html": ("marutoku-recbox-diga.html", "marutoku-003-choshu-battery-settings.html"),
+            "marutoku-003-choshu-battery-settings.html": ("ai-try-contact-form.html", "marutoku-recbox-hdd-expansion-01.html"),
+            "marutoku-recbox-hdd-expansion-01.html": ("marutoku-003-choshu-battery-settings.html", "recommend-music-00002-trident-continue.html"),
+            "recommend-music-00002-trident-continue.html": ("marutoku-recbox-hdd-expansion-01.html", None),
         }
-        for permalink, (previous, following) in expected.items():
-            html = (DIST / permalink).read_text(encoding="utf-8")
-            self.assertIn('aria-label="記事ナビゲーション"', html)
-            self.assertIn("あわせて読みたい", html)
-            if previous:
-                self.assertIn(f'<a rel="prev" href="{previous}">', html)
-            else:
-                self.assertIn("前の記事はありません", html)
-            if following:
-                self.assertIn(f'<a rel="next" href="{following}">', html)
-            else:
-                self.assertIn("次の記事はありません", html)
+        expected_related = {
+            "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
+            "vaio-p-again-and-beyond.html": ["ai-trial-and-record.html"],
+            "github-ai-conversation.html": ["ai-blog-start.html"],
+            "ai-trial-and-record.html": ["ai-blog-start.html"],
+            "manga-to-novel-with-ai.html": ["ai-try-music-001.html", "ai-try-contact-form.html"],
+            "recommend-music-00001-the-street-sliders.html": ["recommend-music-00002-trident-continue.html"],
+            "recommended-movies-00001-school-of-rock.html": ["recommended-manga-anime-001-tate-no-kuni.html"],
+            "marutoku-001-solar-battery-after-fit.html": ["marutoku-003-choshu-battery-settings.html"],
+            "ai-try-music-001.html": ["manga-to-novel-with-ai.html", "ai-try-contact-form.html"],
+            "recommended-manga-anime-001-tate-no-kuni.html": ["recommended-movies-00001-school-of-rock.html"],
+            "marutoku-recbox-diga.html": ["marutoku-recbox-hdd-expansion-01.html"],
+            "ai-try-contact-form.html": ["manga-to-novel-with-ai.html", "ai-try-music-001.html"],
+            "marutoku-003-choshu-battery-settings.html": ["marutoku-001-solar-battery-after-fit.html"],
+            "marutoku-recbox-hdd-expansion-01.html": ["marutoku-recbox-diga.html"],
+            "recommend-music-00002-trident-continue.html": ["recommend-music-00001-the-street-sliders.html"],
+        }
+        expected_collections = {
+            "ai-blog-start.html": "ai-environment.html",
+            "vaio-p-again-and-beyond.html": "ai-environment.html",
+            "github-ai-conversation.html": "ai-environment.html",
+            "ai-trial-and-record.html": "ai-environment.html",
+            "manga-to-novel-with-ai.html": "ai-try.html",
+            "recommend-music-00001-the-street-sliders.html": "recommendations-music.html",
+            "recommended-movies-00001-school-of-rock.html": "recommendations-movie.html",
+            "marutoku-001-solar-battery-after-fit.html": "marutoku.html",
+            "ai-try-music-001.html": "ai-try.html",
+            "recommended-manga-anime-001-tate-no-kuni.html": "recommendations-manga.html",
+            "marutoku-recbox-diga.html": "marutoku.html",
+            "ai-try-contact-form.html": "ai-try.html",
+            "marutoku-003-choshu-battery-settings.html": "marutoku.html",
+            "marutoku-recbox-hdd-expansion-01.html": "marutoku.html",
+            "recommend-music-00002-trident-continue.html": "recommendations-music.html",
+        }
+        self.assertEqual(set(expected_neighbors), set(expected_related))
+        self.assertEqual(set(expected_neighbors), set(expected_collections))
+        for permalink, (previous, following) in expected_neighbors.items():
+            with self.subTest(permalink=permalink):
+                html = (DIST / permalink).read_text(encoding="utf-8")
+                self.assertIn('aria-label="記事ナビゲーション"', html)
+                self.assertIn("あわせて読みたい", html)
+                if previous:
+                    self.assertIn(f'<a rel="prev" href="{previous}">', html)
+                else:
+                    self.assertIn("前の記事はありません", html)
+                if following:
+                    self.assertIn(f'<a rel="next" href="{following}">', html)
+                else:
+                    self.assertIn("次の記事はありません", html)
+
+                related_match = re.search(
+                    r'<h2>あわせて読みたい</h2>\s*<ul>(.*?)</ul>',
+                    html,
+                    re.DOTALL,
+                )
+                self.assertIsNotNone(related_match)
+                related_links = re.findall(r'href="([^"]+)"', related_match.group(1))
+                self.assertEqual(related_links, expected_related[permalink])
+                self.assertLessEqual(len(related_links), 2)
+                self.assertNotIn(permalink, related_links)
+
+                self.assertIn("<h2>テーマ別の記事一覧</h2>", html)
+                self.assertIn(
+                    f'<a href="{expected_collections[permalink]}">',
+                    html,
+                )
 
     def test_about_and_privacy_pages_are_generated_and_listed(self):
         about = (DIST / "about.html").read_text(encoding="utf-8")

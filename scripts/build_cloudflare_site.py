@@ -128,6 +128,44 @@ for article in ARTICLES:
 
 SERIES_ARTICLES = ARTICLES[:4]
 
+# Each article points to its existing theme index and a small, curated set of
+# genuinely related articles. Keep chronological neighbors separate.
+ARTICLE_COLLECTIONS = {
+    BLOG1_PERMALINK: ("AI環境構築", "ai-environment.html"),
+    BLOG2_PERMALINK: ("AI環境構築", "ai-environment.html"),
+    PERMALINK: ("AI環境構築", "ai-environment.html"),
+    BLOG4_PERMALINK: ("AI環境構築", "ai-environment.html"),
+    BLOG5_PERMALINK: ("AIとやってみる", "ai-try.html"),
+    BLOG6_PERMALINK: ("おすすめ（音楽）", "recommendations-music.html"),
+    BLOG7_PERMALINK: ("おすすめ（映画）", "recommendations-movie.html"),
+    BLOG8_PERMALINK: ("丸得情報", "marutoku.html"),
+    BLOG9_PERMALINK: ("AIとやってみる", "ai-try.html"),
+    BLOG10_PERMALINK: ("おすすめ（漫画）", "recommendations-manga.html"),
+    BLOG11_PERMALINK: ("丸得情報", "marutoku.html"),
+    BLOG12_PERMALINK: ("AIとやってみる", "ai-try.html"),
+    BLOG13_PERMALINK: ("丸得情報", "marutoku.html"),
+    BLOG14_PERMALINK: ("丸得情報", "marutoku.html"),
+    BLOG15_PERMALINK: ("おすすめ（音楽）", "recommendations-music.html"),
+}
+
+RELATED_ARTICLE_PERMALINKS = {
+    BLOG1_PERMALINK: (PERMALINK, BLOG4_PERMALINK),
+    BLOG2_PERMALINK: (BLOG4_PERMALINK,),
+    PERMALINK: (BLOG1_PERMALINK,),
+    BLOG4_PERMALINK: (BLOG1_PERMALINK,),
+    BLOG5_PERMALINK: (BLOG9_PERMALINK, BLOG12_PERMALINK),
+    BLOG6_PERMALINK: (BLOG15_PERMALINK,),
+    BLOG7_PERMALINK: (BLOG10_PERMALINK,),
+    BLOG8_PERMALINK: (BLOG13_PERMALINK,),
+    BLOG9_PERMALINK: (BLOG5_PERMALINK, BLOG12_PERMALINK),
+    BLOG10_PERMALINK: (BLOG7_PERMALINK,),
+    BLOG11_PERMALINK: (BLOG14_PERMALINK,),
+    BLOG12_PERMALINK: (BLOG5_PERMALINK, BLOG9_PERMALINK),
+    BLOG13_PERMALINK: (BLOG8_PERMALINK,),
+    BLOG14_PERMALINK: (BLOG11_PERMALINK,),
+    BLOG15_PERMALINK: (BLOG6_PERMALINK,),
+}
+
 
 def render_series_banner(current_permalink=None):
     if current_permalink is None:
@@ -253,18 +291,24 @@ def render_article_navigation(permalink):
         f'<a rel="next" href="{next_item["permalink"]}">次の記事：{html_module.escape(next_item["title"])} →</a>'
         if next_item else '<span class="nav-unavailable">次の記事はありません</span>'
     )
+    article_by_permalink = {item["permalink"]: item for item in ARTICLES}
+    related_items = [
+        article_by_permalink[related_permalink]
+        for related_permalink in RELATED_ARTICLE_PERMALINKS[permalink]
+    ]
     related_links = "\n".join(
         f'<li><a href="{item["permalink"]}">{html_module.escape(item["title"])}</a></li>'
-        for item in ARTICLES if item["permalink"] != permalink
+        for item in related_items
     )
+    collection_label, collection_permalink = ARTICLE_COLLECTIONS[permalink]
     return f"""<nav class="article-navigation" aria-label="記事ナビゲーション">
   <p class="nav-label">記事ナビゲーション</p>
   <div class="article-neighbors">{previous_link}{next_link}</div>
   <h2>あわせて読みたい</h2>
   <ul>{related_links}</ul>
+  <h2>テーマ別の記事一覧</h2>
+  <p><a href="{collection_permalink}">{html_module.escape(collection_label)}の記事一覧を見る</a></p>
 </nav>"""
-
-
 
 
 def render_blog8_markdown(markdown_text):
