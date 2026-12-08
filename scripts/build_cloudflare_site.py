@@ -250,18 +250,26 @@ def render_ai_try_series_banner(current_permalink=None):
 def render_sidebar():
     recent_links = "\n".join(
         f'<li><a href="{item["permalink"]}">{html_module.escape(item["title"])}</a></li>'
-        for item in reversed(ARTICLES)
+        for item in reversed(ARTICLES[-5:])
     )
+    theme_links = """<li><a href="ai-environment.html">AI環境構築</a></li>
+      <li><a href="ai-try.html">AIとやってみる</a></li>
+      <li><a href="marutoku.html">丸得情報</a></li>
+      <li><a href="recommendations-music.html">おすすめ（音楽）</a></li>
+      <li><a href="recommendations-movie.html">おすすめ（映画）</a></li>
+      <li><a href="recommendations-manga.html">おすすめ（漫画）</a></li>"""
     return f"""<aside class="profile" aria-label="ブログ案内">
   <p class="profile-label">PROFILE</p>
   <div class="profile-icon" aria-hidden="true">た</div>
   <p><strong>たか</strong></p>
   <p>AIとのやりとりと、その過程を記録しています。</p>
   <nav class="sidebar-section" aria-label="記事を探す">
-    <h2>記事を探す</h2>
-    <ul><li><a href="sitemap.html">すべての記事</a></li></ul>
     <h2>最近の記事</h2>
     <ul>{recent_links}</ul>
+    <h2>テーマ別の記事</h2>
+    <ul>{theme_links}</ul>
+    <h2>すべての記事</h2>
+    <ul><li><a href="sitemap.html">記事一覧を見る</a></li></ul>
   </nav>
 </aside>"""
 
