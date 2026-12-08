@@ -296,7 +296,7 @@ def render_article_navigation(permalink):
         article_by_permalink[related_permalink]
         for related_permalink in RELATED_ARTICLE_PERMALINKS[permalink]
     ]
-    related_links = "\\n".join(
+    related_links = "\n".join(
         f'<li><a href="{item["permalink"]}">{html_module.escape(item["title"])}</a></li>'
         for item in related_items
     )
