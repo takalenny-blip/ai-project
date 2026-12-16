@@ -22,6 +22,7 @@ BLOG12_SOURCE = ROOT / "docs/企画/BLOG-0012/BLOG-0012_GitHub_Pages用.md"
 BLOG13_SOURCE = ROOT / "docs/企画/BLOG-0013/BLOG-0013_本文_作業稿.md"
 BLOG14_SOURCE = ROOT / "docs/企画/BLOG-0014/BLOG-0014_GitHub_Pages用.html"
 BLOG15_SOURCE = ROOT / "docs/企画/BLOG-0015/BLOG-0015_GitHub_Pages用.html"
+BLOG16_SOURCE = ROOT / "docs/企画/BLOG-0016/BLOG-0016_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -77,6 +78,9 @@ BLOG14_DESCRIPTION = "RECBOX（HDL-AA4）の保存容量を増やすため、中
 BLOG15_TITLE = "たかのおすすめ｜TRiDENT「Continue」—活動休止を前に、もう一度聴いてほしい一曲"
 BLOG15_PERMALINK = "recommend-music-00002-trident-continue.html"
 BLOG15_DESCRIPTION = "TRiDENTの活動休止発表を受け、初めて聴いたときに「このバンド、いいね！」と思った「Continue」を紹介。ギター、ベース、ドラム、ボーカルが絡み合う魅力と、前身バンドの頃から感じる良さを綴る。"
+BLOG16_TITLE = "丸得情報｜RECBOXにHDD増設・第2回｜保存容量を増やすための試行錯誤"
+BLOG16_PERMALINK = "marutoku-recbox-hdd-expansion-02.html"
+BLOG16_DESCRIPTION = "HDL-AA4の保存容量不足をきっかけに、別のRECBOX・HVL-RS4を追加。内蔵4TB HDDを12TBへクローンし、Linux MintとGPartedで容量を拡張、DIGAからのダビングと再生まで確認した試行錯誤を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -95,6 +99,7 @@ ARTICLES = [
     {"title": BLOG13_TITLE, "permalink": BLOG13_PERMALINK, "part": "丸得情報｜第3回", "description": BLOG13_DESCRIPTION, "published_date": "2026-12-03"},
     {"title": BLOG14_TITLE, "permalink": BLOG14_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第1回", "description": BLOG14_DESCRIPTION, "published_date": "2026-12-07"},
     {"title": BLOG15_TITLE, "permalink": BLOG15_PERMALINK, "part": "たかのおすすめ｜音楽", "description": BLOG15_DESCRIPTION, "published_date": "2026-12-08"},
+    {"title": BLOG16_TITLE, "permalink": BLOG16_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第2回", "description": BLOG16_DESCRIPTION, "published_date": "2026-12-16"},
 ]
 
 # The first six articles predate the publication-date field; their exact dates are
@@ -146,6 +151,7 @@ ARTICLE_COLLECTIONS = {
     BLOG13_PERMALINK: ("丸得情報", "marutoku.html"),
     BLOG14_PERMALINK: ("丸得情報", "marutoku.html"),
     BLOG15_PERMALINK: ("おすすめ（音楽）", "recommendations-music.html"),
+    BLOG16_PERMALINK: ("丸得情報", "marutoku.html"),
 }
 
 RELATED_ARTICLE_PERMALINKS = {
@@ -164,6 +170,7 @@ RELATED_ARTICLE_PERMALINKS = {
     BLOG13_PERMALINK: (BLOG8_PERMALINK,),
     BLOG14_PERMALINK: (BLOG11_PERMALINK,),
     BLOG15_PERMALINK: (BLOG6_PERMALINK,),
+    BLOG16_PERMALINK: (BLOG14_PERMALINK,),
 }
 
 
@@ -400,7 +407,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -429,6 +436,7 @@ blog13_markdown = blog13_markdown.split("\\n---\\n\\n## AIとの協働を、も�
 blog13_body = render_blog8_markdown(blog13_markdown)
 blog14_html = BLOG14_SOURCE.read_text(encoding="utf-8")
 blog15_html = BLOG15_SOURCE.read_text(encoding="utf-8")
+blog16_html = BLOG16_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -871,7 +879,7 @@ def article_variant(base_page, title, permalink, body_html):
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK, BLOG15_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
-        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK)
+        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK)
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
@@ -894,6 +902,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG13_PERMALINK: "丸得情報｜第3回",
         BLOG14_PERMALINK: "丸得情報｜RECBOXにHDD増設・第1回",
         BLOG15_PERMALINK: "たかのおすすめ｜音楽",
+        BLOG16_PERMALINK: "丸得情報｜RECBOXにHDD増設・第2回",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -917,6 +926,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG13_PERMALINK: BLOG13_DESCRIPTION,
         BLOG14_PERMALINK: BLOG14_DESCRIPTION,
         BLOG15_PERMALINK: BLOG15_DESCRIPTION,
+        BLOG16_PERMALINK: BLOG16_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -975,6 +985,7 @@ page12 = article_variant(page, BLOG12_TITLE, BLOG12_PERMALINK, blog12_body)
 page13 = article_variant(page, BLOG13_TITLE, BLOG13_PERMALINK, blog13_body)
 page14 = article_variant(page, BLOG14_TITLE, BLOG14_PERMALINK, blog14_html)
 page15 = article_variant(page, BLOG15_TITLE, BLOG15_PERMALINK, blog15_html)
+page16 = article_variant(page, BLOG16_TITLE, BLOG16_PERMALINK, blog16_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -990,6 +1001,7 @@ page15 = article_variant(page, BLOG15_TITLE, BLOG15_PERMALINK, blog15_html)
 (DIST / BLOG13_PERMALINK).write_text(page13, encoding="utf-8")
 (DIST / BLOG14_PERMALINK).write_text(page14, encoding="utf-8")
 (DIST / BLOG15_PERMALINK).write_text(page15, encoding="utf-8")
+(DIST / BLOG16_PERMALINK).write_text(page16, encoding="utf-8")
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
@@ -1595,4 +1607,5 @@ print(f"built {DIST / BLOG12_PERMALINK}")
 print(f"built {DIST / BLOG13_PERMALINK}")
 print(f"built {DIST / BLOG14_PERMALINK}")
 print(f"built {DIST / BLOG15_PERMALINK}")
+print(f"built {DIST / BLOG16_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")
