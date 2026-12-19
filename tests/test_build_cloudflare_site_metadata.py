@@ -473,7 +473,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-003-choshu-battery-settings.html": ("ai-try-contact-form.html", "marutoku-recbox-hdd-expansion-01.html"),
             "marutoku-recbox-hdd-expansion-01.html": ("marutoku-003-choshu-battery-settings.html", "recommend-music-00002-trident-continue.html"),
             "recommend-music-00002-trident-continue.html": ("marutoku-recbox-hdd-expansion-01.html", "marutoku-recbox-hdd-expansion-02.html"),
-            "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", None),
+            "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", "marutoku-recbox-hdd-expansion-03.html"),
+            "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -492,6 +493,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-01.html": ["marutoku-recbox-diga.html"],
             "recommend-music-00002-trident-continue.html": ["recommend-music-00001-the-street-sliders.html"],
             "marutoku-recbox-hdd-expansion-02.html": ["marutoku-recbox-hdd-expansion-01.html"],
+            "marutoku-recbox-hdd-expansion-03.html": ["marutoku-recbox-hdd-expansion-01.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -510,6 +512,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-01.html": "marutoku.html",
             "recommend-music-00002-trident-continue.html": "recommendations-music.html",
             "marutoku-recbox-hdd-expansion-02.html": "marutoku.html",
+            "marutoku-recbox-hdd-expansion-03.html": "marutoku.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
