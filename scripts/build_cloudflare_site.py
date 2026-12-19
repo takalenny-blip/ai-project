@@ -307,9 +307,10 @@ def render_footer():
 
 
 def render_article_navigation(permalink):
-    index = next(i for i, item in enumerate(ARTICLE_NAVIGATION) if item["permalink"] == permalink)
-    previous_item = ARTICLE_NAVIGATION[index - 1] if index > 0 else None
-    next_item = ARTICLE_NAVIGATION[index + 1] if index + 1 < len(ARTICLE_NAVIGATION) else None
+    navigation_articles = ARTICLE_NAVIGATION if permalink == BLOG17_PERMALINK else ARTICLES
+    index = next(i for i, item in enumerate(navigation_articles) if item["permalink"] == permalink)
+    previous_item = navigation_articles[index - 1] if index > 0 else None
+    next_item = navigation_articles[index + 1] if index + 1 < len(navigation_articles) else None
     previous_link = (
         f'<a rel="prev" href="{previous_item["permalink"]}">← 前の記事：{html_module.escape(previous_item["title"])}</a>'
         if previous_item else '<span class="nav-unavailable">前の記事はありません</span>'
@@ -318,7 +319,7 @@ def render_article_navigation(permalink):
         f'<a rel="next" href="{next_item["permalink"]}">次の記事：{html_module.escape(next_item["title"])} →</a>'
         if next_item else '<span class="nav-unavailable">次の記事はありません</span>'
     )
-    article_by_permalink = {item["permalink"]: item for item in ARTICLE_NAVIGATION}
+    article_by_permalink = {item["permalink"]: item for item in navigation_articles}
     related_items = [
         article_by_permalink[related_permalink]
         for related_permalink in RELATED_ARTICLE_PERMALINKS[permalink]
