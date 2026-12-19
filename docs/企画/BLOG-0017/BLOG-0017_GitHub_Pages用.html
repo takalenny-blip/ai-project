@@ -1,0 +1,17 @@
+<!-- BLOG-0017 GitHub Pages article body fragment. Converted from the approved Markdown draft; HTML review in progress. -->
+<p><strong>パーマネントリンク：</strong> <code>marutoku-recbox-hdd-expansion-03.html</code></p>
+<p>※タイトル・パーマリンクはたか確認済み。本文は初稿であり、仕様説明と実機で確認した結果を区別している。</p>
+<p>前回の記事では、新しく購入したI-O DATAの「HVL-RS4」を分解し、内蔵されていた4TB HDDを12TB HDDに換装した。クローンとパーティションの拡張を行い、RECBOXの起動、容量認識、DIGAからのダビングと再生まで確認できた。</p>
+<p>今回は、その続きだ。内蔵HDDの12TB化は一度動作したものの、異音が収まらず、RECBOXの診断でも「注意」と表示されたため、最終的には元の4TB HDDに戻すことになった。しかし、そこで12TB HDDを活用する道が完全になくなったわけではなかった。HVL-RS4にはUSB HDDを接続して録画容量を増やす機能がある。これを知ったとき、12TB HDDを外付けとして使えるかもしれないと、光が差した。もし購入前にこの機能を知っていれば、分解する前にUSB HDDで容量を増やす方法を検討していただろう。今回は、手元の12TB HDDを外付けドライブとして接続し、録画番組をどこまで扱えるのか、実際に試してみることにした。</p>
+<p>前回までの記事はこちら。</p>
+<ul>
+<li><a href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-01.html">丸得情報｜RECBOXにHDD増設・第1回｜HDL-AA4に中古12TB HDDを導入する</a></li>
+<li><a href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-02.html">丸得情報｜RECBOXにHDD増設・第2回｜保存容量を増やすための試行錯誤</a></li>
+</ul>
+<h2>12TB HDDをUSB接続し、RECBOXに登録する</h2>
+<p>今回USB接続するのは、内蔵HDD換装にも使ったSynologyの12TB HDD「HAT5300-12T」だ。玄人志向のHDDケース「GW3.5AM-SU3G2P」に入れ、HVL-RS4へ接続した。</p>
+<p>I-O DATAの公式案内によると、HVL-RSシリーズはUSB HDDを1台増設して録画容量を増やせる。USB HDDはRECBOX本体の設定画面から登録・フォーマットして使う仕組みで、登録したUSB HDDを別のRECBOXにつないでも、そのまま認識されるわけではない。</p>
+<p>今回はHVL-RS4の設定画面からUSB HDDを登録し、RECBOX側でフォーマットした。録画用デバイスとして認識され、フォルダも作成できた。これで、番組を保存する準備は整った。</p>
+<p>ただし、この12TB HDDには気になる点がある。もともと中古で購入したもので、以前、PCで作業していた際にカチカチ、ガリガリという異音が出たことがあった。Windowsで確認したSMARTの主要項目には異常値がなく、ショートセルフテストも正常に完了していたが、稼働時間は約20,359時間。さらにRECBOXの診断ミレルでは「注意」と表示され、本体ランプの赤点滅も確認している。</p>
+<p>つまり、RECBOXに接続して認識できたことと、HDDそのものが健全であることは別だ。SMART情報や短時間のテストだけで、物理的な問題がないとは言い切れない。今回は動作検証用として扱い、大切な録画番組をこのHDDだけに保存することは避ける。</p>
+<p>また、HAT5300-12TがI-O DATAの動作確認済みUSB HDD一覧に掲載されているかは、今回確認できていない。メーカーはHVL-RSシリーズについて、動作確認済み機器一覧に掲載されたUSB HDDを推奨している。したがって、ここで紹介するのは今回の組み合わせで実際に動作した結果であり、メーカーによる動作保証を意味するものではない。</p>
