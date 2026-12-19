@@ -1009,6 +1009,10 @@ page17 = page17.replace(
     ""
 )
 page17 = page17.replace(
+    f'<meta property="og:url" content="https://takalenny-blip.github.io/ai-project/{BLOG17_PERMALINK}">',
+    ""
+)
+page17 = page17.replace(
     "</head>",
     '<meta name="robots" content="noindex,nofollow">\\n</head>',
     1,
@@ -1030,6 +1034,17 @@ page17 = page17.replace(
 (DIST / BLOG15_PERMALINK).write_text(page15, encoding="utf-8")
 (DIST / BLOG16_PERMALINK).write_text(page16, encoding="utf-8")
 (DIST / BLOG17_PREVIEW_PERMALINK).write_text(page17, encoding="utf-8")
+
+# Fail the build if the draft permalink leaks into any public page or index source.
+if any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
+    raise SystemExit("BLOG-0017 draft must not be included in public ARTICLES")
+for public_page in DIST.glob("*.html"):
+    if public_page.name == BLOG17_PREVIEW_PERMALINK:
+        continue
+    if BLOG17_PERMALINK in public_page.read_text(encoding="utf-8"):
+        raise SystemExit(
+            f"BLOG-0017 draft permalink leaked into public page: {public_page.name}"
+        )
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
