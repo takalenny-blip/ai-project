@@ -979,6 +979,7 @@ def article_variant(base_page, title, permalink, body_html):
     end = base_page.index("    </article>", start)
     replacement = f"""      <h1>{title}</h1>
       <p class="post-meta">固定ページ：{permalink}</p>
+      </div>
       {body_html}
       {render_article_navigation(permalink)}
 """
