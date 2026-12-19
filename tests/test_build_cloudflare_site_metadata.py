@@ -109,6 +109,38 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{permalink}"', collection)
 
+        # BLOG-0017 is a draft: it may be built for review, but must never
+        # enter the public canonical URL, indexes, navigation, or sitemap.
+        draft_permalink = "marutoku-recbox-hdd-expansion-03.html"
+        preview_permalink = "preview-" + draft_permalink
+        preview = DIST / preview_permalink
+        self.assertTrue(preview.is_file())
+        preview_html = preview.read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex,nofollow">', preview_html)
+        self.assertNotIn('<link rel="canonical"', preview_html)
+        self.assertNotIn('<meta property="og:url"', preview_html)
+        intro_start = preview_html.index('<div class="article-intro">')
+        intro_end = preview_html.index("</div>", intro_start)
+        body_start = preview_html.index("<!-- BLOG-0017")
+        self.assertLess(intro_end, body_start)
+        self.assertFalse((DIST / draft_permalink).exists())
+
+        html_sitemap = (DIST / "sitemap.html").read_text(encoding="utf-8")
+        xml_sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertNotIn(draft_permalink, html_sitemap)
+        self.assertNotIn(draft_permalink, xml_sitemap)
+        self.assertNotIn(preview_permalink, html_sitemap)
+        self.assertNotIn(preview_permalink, xml_sitemap)
+
+        for public_page in DIST.glob("*.html"):
+            if public_page.name == preview_permalink:
+                continue
+            self.assertNotIn(
+                draft_permalink,
+                public_page.read_text(encoding="utf-8"),
+                msg=f"draft permalink leaked into {public_page.name}",
+            )
+
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
         self.assertIn('<figure class="blog4-manga">', html)
