@@ -119,6 +119,10 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex,nofollow">', preview_html)
         self.assertNotIn('<link rel="canonical"', preview_html)
         self.assertNotIn('<meta property="og:url"', preview_html)
+        intro_start = preview_html.index('<div class="article-intro">')
+        intro_end = preview_html.index("</div>", intro_start)
+        body_start = preview_html.index("<!-- BLOG-0017")
+        self.assertLess(intro_end, body_start)
         self.assertFalse((DIST / draft_permalink).exists())
 
         html_sitemap = (DIST / "sitemap.html").read_text(encoding="utf-8")
