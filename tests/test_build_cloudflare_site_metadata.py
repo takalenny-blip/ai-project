@@ -106,40 +106,30 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn('href="marutoku-recbox-diga.html"', html)
         self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
         self.assertEqual(html.count("<h2>AIとの協働を、もっと続けていくために</h2>"), 1)
+        # BLOG-0017 is now public: canonical page, article lists, and sitemaps
+        # must all include the approved permalink.
+        blog17_permalink = "marutoku-recbox-hdd-expansion-03.html"
         collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
-        self.assertIn(f'href="{permalink}"', collection)
+        self.assertIn(f'href="{blog17_permalink}"', collection)
+        article = DIST / blog17_permalink
+        self.assertTrue(article.is_file())
+        article_html = article.read_text(encoding="utf-8")
+        self.assertIn('<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/' + blog17_permalink + '">', article_html)
+        self.assertIn('<meta property="og:url" content="https://takalenny-blip.github.io/ai-project/' + blog17_permalink + '">', article_html)
+        self.assertNotIn('name="robots" content="noindex', article_html)
+        self.assertIn("HVL-RS4に12TBのUSB HDDを増設し", article_html)
+        self.assertFalse((DIST / ("preview-" + blog17_permalink)).exists())
 
-        # BLOG-0017 is a draft: it may be built for review, but must never
-        # enter the public canonical URL, indexes, navigation, or sitemap.
-        draft_permalink = "marutoku-recbox-hdd-expansion-03.html"
-        preview_permalink = "preview-" + draft_permalink
-        preview = DIST / preview_permalink
-        self.assertTrue(preview.is_file())
-        preview_html = preview.read_text(encoding="utf-8")
-        self.assertIn('<meta name="robots" content="noindex,nofollow">', preview_html)
-        self.assertNotIn('<link rel="canonical"', preview_html)
-        self.assertNotIn('<meta property="og:url"', preview_html)
-        intro_start = preview_html.index('<div class="article-intro">')
-        intro_end = preview_html.index("</div>", intro_start)
-        body_start = preview_html.index("<!-- BLOG-0017")
-        self.assertLess(intro_end, body_start)
-        self.assertFalse((DIST / draft_permalink).exists())
-
+        homepage = (DIST / "index.html").read_text(encoding="utf-8")
+        collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
+        articles = (DIST / "articles.html").read_text(encoding="utf-8")
         html_sitemap = (DIST / "sitemap.html").read_text(encoding="utf-8")
         xml_sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertNotIn(draft_permalink, html_sitemap)
-        self.assertNotIn(draft_permalink, xml_sitemap)
-        self.assertNotIn(preview_permalink, html_sitemap)
-        self.assertNotIn(preview_permalink, xml_sitemap)
+        for public_index in (homepage, collection, articles, html_sitemap, xml_sitemap):
+            self.assertIn(blog17_permalink, public_index)
 
-        for public_page in DIST.glob("*.html"):
-            if public_page.name == preview_permalink:
-                continue
-            self.assertNotIn(
-                draft_permalink,
-                public_page.read_text(encoding="utf-8"),
-                msg=f"draft permalink leaked into {public_page.name}",
-            )
+        self.assertIn("2026-12-19", homepage)
+        self.assertIn(blog17_permalink, collection)
 
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
@@ -483,7 +473,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-003-choshu-battery-settings.html": ("ai-try-contact-form.html", "marutoku-recbox-hdd-expansion-01.html"),
             "marutoku-recbox-hdd-expansion-01.html": ("marutoku-003-choshu-battery-settings.html", "recommend-music-00002-trident-continue.html"),
             "recommend-music-00002-trident-continue.html": ("marutoku-recbox-hdd-expansion-01.html", "marutoku-recbox-hdd-expansion-02.html"),
-            "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", None),
+            "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", "marutoku-recbox-hdd-expansion-03.html"),
+            "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -502,6 +493,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-01.html": ["marutoku-recbox-diga.html"],
             "recommend-music-00002-trident-continue.html": ["recommend-music-00001-the-street-sliders.html"],
             "marutoku-recbox-hdd-expansion-02.html": ["marutoku-recbox-hdd-expansion-01.html"],
+            "marutoku-recbox-hdd-expansion-03.html": ["marutoku-recbox-hdd-expansion-01.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -520,6 +512,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-01.html": "marutoku.html",
             "recommend-music-00002-trident-continue.html": "recommendations-music.html",
             "marutoku-recbox-hdd-expansion-02.html": "marutoku.html",
+            "marutoku-recbox-hdd-expansion-03.html": "marutoku.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))

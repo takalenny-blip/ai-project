@@ -104,16 +104,14 @@ ARTICLES = [
     {"title": BLOG14_TITLE, "permalink": BLOG14_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第1回", "description": BLOG14_DESCRIPTION, "published_date": "2026-12-07"},
     {"title": BLOG15_TITLE, "permalink": BLOG15_PERMALINK, "part": "たかのおすすめ｜音楽", "description": BLOG15_DESCRIPTION, "published_date": "2026-12-08"},
     {"title": BLOG16_TITLE, "permalink": BLOG16_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第2回", "description": BLOG16_DESCRIPTION, "published_date": "2026-12-16"},
+    {"title": BLOG17_TITLE, "permalink": BLOG17_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第3回", "description": BLOG17_DESCRIPTION, "published_date": "2026-12-19"},
 ]
 
-# Draft articles are built only as noindex preview pages and never enter public indexes.
-BLOG17_PREVIEW_PERMALINK = "preview-" + BLOG17_PERMALINK
-ARTICLE_NAVIGATION = ARTICLES + [
-    {"title": BLOG17_TITLE, "permalink": BLOG17_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第3回", "description": BLOG17_DESCRIPTION},
-]
+# BLOG-0017 is a public article and is included in ARTICLES with its publication date.
+ARTICLE_NAVIGATION = ARTICLES
 
-# Articles without a verified publication date are excluded from the homepage's dated
-# recent-post cards. BLOG-0017 is still a draft; add its date when it is published.
+# Legacy articles without a verified publication date are excluded from the homepage's dated
+# recent-post cards. Newly published articles must include a verified publication date.
 LEGACY_ARTICLES_WITHOUT_PUBLICATION_DATE = {
     BLOG1_PERMALINK,
     BLOG2_PERMALINK,
@@ -1004,20 +1002,6 @@ page14 = article_variant(page, BLOG14_TITLE, BLOG14_PERMALINK, blog14_html)
 page15 = article_variant(page, BLOG15_TITLE, BLOG15_PERMALINK, blog15_html)
 page16 = article_variant(page, BLOG16_TITLE, BLOG16_PERMALINK, blog16_html)
 page17 = article_variant(page, BLOG17_TITLE, BLOG17_PERMALINK, blog17_html)
-# A draft preview is deliberately separate from the canonical public permalink.
-page17 = page17.replace(
-    f'<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/{BLOG17_PERMALINK}">',
-    ""
-)
-page17 = page17.replace(
-    f'<meta property="og:url" content="https://takalenny-blip.github.io/ai-project/{BLOG17_PERMALINK}">',
-    ""
-)
-page17 = page17.replace(
-    "</head>",
-    '<meta name="robots" content="noindex,nofollow">\n</head>',
-    1,
-)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -1034,18 +1018,16 @@ page17 = page17.replace(
 (DIST / BLOG14_PERMALINK).write_text(page14, encoding="utf-8")
 (DIST / BLOG15_PERMALINK).write_text(page15, encoding="utf-8")
 (DIST / BLOG16_PERMALINK).write_text(page16, encoding="utf-8")
-(DIST / BLOG17_PREVIEW_PERMALINK).write_text(page17, encoding="utf-8")
+(DIST / BLOG17_PERMALINK).write_text(page17, encoding="utf-8")
 
-# Fail the build if the draft permalink leaks into any public page or index source.
-if any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
-    raise SystemExit("BLOG-0017 draft must not be included in public ARTICLES")
-for public_page in DIST.glob("*.html"):
-    if public_page.name == BLOG17_PREVIEW_PERMALINK:
-        continue
-    if BLOG17_PERMALINK in public_page.read_text(encoding="utf-8"):
-        raise SystemExit(
-            f"BLOG-0017 draft permalink leaked into public page: {public_page.name}"
-        )
+# Fail the build if BLOG-0017 is missing from the public article index.
+if not any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
+    raise SystemExit("BLOG-0017 must be included in public ARTICLES")
+if not any(
+    item["permalink"] == BLOG17_PERMALINK and item.get("published_date") == "2026-12-19"
+    for item in ARTICLES
+):
+    raise SystemExit("BLOG-0017 must have its verified publication date")
 
 if re.search(r"https://raw\.githubusercontent\.com/.*/BLOG-0003/images/", html):
     raise SystemExit("unrewritten raw GitHub image URL remains")
@@ -1652,5 +1634,5 @@ print(f"built {DIST / BLOG13_PERMALINK}")
 print(f"built {DIST / BLOG14_PERMALINK}")
 print(f"built {DIST / BLOG15_PERMALINK}")
 print(f"built {DIST / BLOG16_PERMALINK}")
-print(f"built draft preview {DIST / BLOG17_PREVIEW_PERMALINK} (noindex)")
+print(f"built {DIST / BLOG17_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")
