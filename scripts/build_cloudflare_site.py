@@ -978,8 +978,8 @@ def article_variant(base_page, title, permalink, body_html):
     replacement = f"""      <h1>{title}</h1>
       <p class="post-meta">固定ページ：{permalink}</p>
       </div>
-      {body_html}
       {render_article_navigation(permalink)}
+      {body_html}
 """
     return base_page[:start] + replacement + base_page[end:]
 
