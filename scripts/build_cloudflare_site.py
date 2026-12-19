@@ -1014,7 +1014,7 @@ page17 = page17.replace(
 )
 page17 = page17.replace(
     "</head>",
-    '<meta name="robots" content="noindex,nofollow">\\n</head>',
+    '<meta name="robots" content="noindex,nofollow">\n</head>',
     1,
 )
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
