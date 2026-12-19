@@ -108,9 +108,7 @@ ARTICLES = [
 ]
 
 # BLOG-0017 is a public article and is included in ARTICLES with its publication date.
-ARTICLE_NAVIGATION = ARTICLES + [
-    {"title": BLOG17_TITLE, "permalink": BLOG17_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第3回", "description": BLOG17_DESCRIPTION},
-]
+ARTICLE_NAVIGATION = ARTICLES
 
 # Legacy articles without a verified publication date are excluded from the homepage's dated
 # recent-post cards. Newly published articles must include a verified publication date.
