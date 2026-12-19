@@ -106,20 +106,19 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn('href="marutoku-recbox-diga.html"', html)
         self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
         self.assertEqual(html.count("<h2>AIとの協働を、もっと続けていくために</h2>"), 1)
-        collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
-        self.assertIn(f'href="{permalink}"', collection)
-
         # BLOG-0017 is now public: canonical page, article lists, and sitemaps
         # must all include the approved permalink.
-        permalink = "marutoku-recbox-hdd-expansion-03.html"
-        article = DIST / permalink
+        blog17_permalink = "marutoku-recbox-hdd-expansion-03.html"
+        collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{blog17_permalink}"', collection)
+        article = DIST / blog17_permalink
         self.assertTrue(article.is_file())
         article_html = article.read_text(encoding="utf-8")
-        self.assertIn('<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/' + permalink + '">', article_html)
-        self.assertIn('<meta property="og:url" content="https://takalenny-blip.github.io/ai-project/' + permalink + '">', article_html)
+        self.assertIn('<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/' + blog17_permalink + '">', article_html)
+        self.assertIn('<meta property="og:url" content="https://takalenny-blip.github.io/ai-project/' + blog17_permalink + '">', article_html)
         self.assertNotIn('name="robots" content="noindex', article_html)
         self.assertIn("HVL-RS4に12TBのUSB HDDを増設し", article_html)
-        self.assertFalse((DIST / ("preview-" + permalink)).exists())
+        self.assertFalse((DIST / ("preview-" + blog17_permalink)).exists())
 
         homepage = (DIST / "index.html").read_text(encoding="utf-8")
         collection = (DIST / "marutoku.html").read_text(encoding="utf-8")
@@ -127,10 +126,10 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         html_sitemap = (DIST / "sitemap.html").read_text(encoding="utf-8")
         xml_sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
         for public_index in (homepage, collection, articles, html_sitemap, xml_sitemap):
-            self.assertIn(permalink, public_index)
+            self.assertIn(blog17_permalink, public_index)
 
         self.assertIn("2026-12-19", homepage)
-        self.assertIn(permalink, collection)
+        self.assertIn(blog17_permalink, collection)
 
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
