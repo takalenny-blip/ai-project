@@ -107,8 +107,8 @@ ARTICLES = [
     {"title": BLOG17_TITLE, "permalink": BLOG17_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第3回", "description": BLOG17_DESCRIPTION},
 ]
 
-# The first six articles predate the publication-date field; their exact dates are
-# not backfilled without verified records. Every subsequent article must set it.
+# Articles without a verified publication date are excluded from the homepage's dated
+# recent-post cards. BLOG-0017 is still a draft; add its date when it is published.
 LEGACY_ARTICLES_WITHOUT_PUBLICATION_DATE = {
     BLOG1_PERMALINK,
     BLOG2_PERMALINK,
