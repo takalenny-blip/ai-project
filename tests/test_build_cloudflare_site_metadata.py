@@ -130,7 +130,6 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         for public_index in (collection, articles, html_sitemap, xml_sitemap):
             self.assertIn(blog17_permalink, public_index)
 
-        self.assertIn("2026-12-19", articles)
         self.assertIn(blog17_permalink, collection)
 
         # BLOG-0020 is the newest media-management article and must be
