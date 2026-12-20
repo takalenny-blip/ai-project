@@ -103,7 +103,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("a8mat=4BGTLL+7HPDTE+2HOM+BWGDT", html)
         self.assertIn("https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/6698/00000009537498_a01.jpg?_ex=64x64", html)
         self.assertIn("https://www17.a8.net/0.gif?a8mat=4BGTLL+7HPDTE+2HOM+BWGDT", html)
-        self.assertIn('href="marutoku-recbox-diga.html"', html)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-diga.html"', html)
         self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
         self.assertEqual(html.count("<h2>AIとの協働を、もっと続けていくために</h2>"), 1)
         # BLOG-0017 is now public: canonical page, article lists, and sitemaps
@@ -125,11 +125,25 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         articles = (DIST / "articles.html").read_text(encoding="utf-8")
         html_sitemap = (DIST / "sitemap.html").read_text(encoding="utf-8")
         xml_sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-        for public_index in (homepage, collection, articles, html_sitemap, xml_sitemap):
+        # The homepage shows only the three newest cards; BLOG-0020 now
+        # naturally displaces BLOG-0017 there, while full indexes retain it.
+        for public_index in (collection, articles, html_sitemap, xml_sitemap):
             self.assertIn(blog17_permalink, public_index)
 
-        self.assertIn("2026-12-19", homepage)
         self.assertIn(blog17_permalink, collection)
+
+        # BLOG-0020 is the newest media-management article and must be
+        # generated with its approved title, canonical URL, and category link.
+        blog20_permalink = "ai-media-management-03-movie-video.html"
+        blog20 = (DIST / blog20_permalink).read_text(encoding="utf-8")
+        self.assertIn("<title>生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する</title>", blog20)
+        self.assertIn(f'<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/{blog20_permalink}">', blog20)
+        self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', blog20)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-diga.html"', blog20)
+        self.assertEqual(blog20.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+        self.assertIn(blog20_permalink, (DIST / "media-management.html").read_text(encoding="utf-8"))
+        self.assertIn(blog20_permalink, (DIST / "articles.html").read_text(encoding="utf-8"))
+        self.assertIn(blog20_permalink, (DIST / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
@@ -476,7 +490,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", "marutoku-recbox-hdd-expansion-03.html"),
             "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", "ai-media-management-01-music.html"),
             "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"),
-            "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", None),
+            "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"),
+            "ai-media-management-03-movie-video.html": ("ai-media-management-02-manga.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -498,6 +513,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-03.html": ["marutoku-recbox-hdd-expansion-01.html"],
             "ai-media-management-01-music.html": ["recommend-music-00002-trident-continue.html", "ai-media-management-02-manga.html"],
             "ai-media-management-02-manga.html": ["ai-media-management-01-music.html"],
+            "ai-media-management-03-movie-video.html": ["marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -519,6 +535,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-03.html": "marutoku.html",
             "ai-media-management-01-music.html": "media-management.html",
             "ai-media-management-02-manga.html": "media-management.html",
+            "ai-media-management-03-movie-video.html": "media-management.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
@@ -632,7 +649,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("生成AIで始めるメディア管理②マンガ", collection)
         self.assertIn("映画・映像管理", collection)
         self.assertIn("Memento Database", collection)
-        self.assertEqual(collection.count("公開準備中"), 2)
+        self.assertEqual(collection.count("公開準備中"), 1)
         self.assertNotIn('href="マンガ管理"', collection)
         self.assertNotIn('href="映画・映像管理"', collection)
         self.assertNotIn('href="Memento Database"', collection)
@@ -643,7 +660,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("メディア管理｜全4部作", home)
         self.assertIn('<time datetime="2026-12-20">', home)
         self.assertIn(f'href="{permalink}"', home)
-        self.assertLess(home.index(f'href="{permalink}"'), home.index('href="marutoku-recbox-hdd-expansion-03.html"'))
+        self.assertLess(home.index(f'href="{permalink}"'), home.index('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-03.html"'))
 
 
 
@@ -663,12 +680,36 @@ class ArticleSeoMetadataTests(unittest.TestCase):
 
         collection = (DIST / "media-management.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{permalink}"', collection)
-        self.assertEqual(collection.count("公開準備中"), 2)
+        self.assertEqual(collection.count("公開準備中"), 1)
 
         home = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertIn('<h2 class="home-group-title" id="home-media-title">メディア管理</h2>', home)
         self.assertIn('<time datetime="2026-12-20">', home)
         self.assertIn(f'href="{permalink}"', home)
+
+
+
+    def test_blog_0020_movie_video_article_is_published_and_listed(self):
+        permalink = "ai-media-management-03-movie-video.html"
+        title = "生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する"
+        article = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn(f"<title>{title}</title>", article)
+        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
+        self.assertIn("DIGAとRECBOXを使い分ける", article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-diga.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-01.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-02.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-03.html"', article)
+        self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', article)
+        self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+
+        collection = (DIST / "media-management.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', collection)
+        self.assertEqual(collection.count("公開準備中"), 1)
+
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', home)
+        self.assertIn('<time datetime="2026-12-20">', home)
 
 if __name__ == "__main__":
     unittest.main()
