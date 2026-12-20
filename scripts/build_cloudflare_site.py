@@ -778,6 +778,16 @@ body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-s
       </a>
     </nav>
   </section>
+  <section class="home-group" aria-labelledby="home-media-title">
+    <h2 class="home-group-title" id="home-media-title">メディア管理</h2>
+    <p class="home-group-description">音楽・マンガ・写真・映画など、好きなメディアを保存・整理・記録する方法。</p>
+    <nav class="home-navigation" aria-label="メディア管理の記事">
+      <a class="home-button" href="media-management.html">
+        <span class="home-button-label">メディア管理｜全4部作</span>
+        <span class="home-button-description">音楽、マンガ、映画・映像、Memento Databaseを使った管理方法を紹介。</span>
+      </a>
+    </nav>
+  </section>
   <p class="home-all-link"><a href="articles.html">すべての記事を新着順で見る →</a> · <a href="contact.html">お問い合わせ</a></p>
   <section class="home-recent" aria-labelledby="home-recent-title">
     <h2 class="home-recent-title" id="home-recent-title">新着記事</h2>
@@ -1247,14 +1257,26 @@ def build_collection_page(title, permalink, description, articles, intro, catego
             for item in articles
         )
     else:
-        cards = "\n".join(
-            f"""<article class=\"collection-card\">
-  <p class=\"collection-part\">{html_module.escape(item['part'])}</p>
-  <h2><a href=\"{html_module.escape(item['permalink'], quote=True)}\">{html_module.escape(item['title'])}</a></h2>
+        rendered_cards = []
+        for item in articles:
+            if item.get("published", True):
+                heading = (
+                    f'<h2><a href="{html_module.escape(item["permalink"], quote=True)}">'
+                    f'{html_module.escape(item["title"])}</a></h2>'
+                )
+                status = ""
+            else:
+                heading = f'<h2>{html_module.escape(item["title"])}</h2>'
+                status = '<p class="collection-status">公開準備中</p>'
+            rendered_cards.append(
+                f"""<article class="collection-card">
+  <p class="collection-part">{html_module.escape(item['part'])}</p>
+  {heading}
+  {status}
   <p>{html_module.escape(item['description'])}</p>
 </article>"""
-            for item in articles
-        )
+            )
+        cards = "\n".join(rendered_cards)
     sections_html = "\n".join(
         f"""<section id="{html_module.escape(anchor, quote=True)}" class="collection-card">
   <h2>{html_module.escape(label)}</h2>
@@ -1283,6 +1305,7 @@ h1 {{ margin:0; font-family:Georgia,"Noto Serif JP",serif; font-size:clamp(1.9re
 .intro {{ margin:14px 0 32px; color:var(--muted); }}
 .collection-card {{ padding:22px 0; border-top:1px solid var(--line); }}
 .collection-part {{ margin:0 0 7px; color:var(--accent); font-size:.76rem; letter-spacing:.06em; }}
+.collection-status {{ margin:0 0 8px; color:#d8b979; font-size:.76rem; font-weight:700; }}
 .collection-card h2 {{ margin:0 0 8px; font-family:Georgia,"Noto Serif JP",serif; font-size:1.25rem; font-weight:500; line-height:1.55; }}
 .collection-card p:last-child {{ margin:0; color:var(--muted); font-size:.9rem; }}
 .series-button {{ display:flex; flex-direction:column; gap:5px; padding:20px 24px; margin:0 0 14px; border:1px solid #786342; border-radius:8px; background:linear-gradient(115deg,#292722 0%,#3a342a 55%,#292722 100%); color:#fff4df; text-decoration:none; transition:border-color .15s, transform .15s; }}
@@ -1386,12 +1409,34 @@ build_collection_page(
     [item for item in ARTICLES if item["permalink"] == BLOG10_PERMALINK],
     "印象に残った漫画や、読んで驚かされた作品を紹介します。",
 )
+MEDIA_MANAGEMENT_ARTICLES = [
+    next(item for item in ARTICLES if item["permalink"] == BLOG18_PERMALINK),
+    {
+        "part": "メディア管理｜第2部",
+        "title": "マンガ管理",
+        "description": "気に入ったマンガを選び、マンガビューワー・DearMob・PC・SDカードを組み合わせて保存・整理する方法を紹介します。",
+        "published": False,
+    },
+    {
+        "part": "メディア管理｜第3部",
+        "title": "映画・映像管理",
+        "description": "映画・アニメ・ドラマなどの映像作品を、DIGA・RECBOXで保存し、録画予定・視聴・保管まで管理する方法を紹介します。",
+        "published": False,
+    },
+    {
+        "part": "メディア管理｜第4部",
+        "title": "Memento Database",
+        "description": "音楽・マンガ・映画・ドラマ・TV番組などの情報を、自分の使い方に合わせたデータベースで記録・管理する方法を紹介します。",
+        "published": False,
+    },
+]
+
 build_collection_page(
     "メディア管理",
     "media-management.html",
-    "音楽・マンガ・写真・映画などのメディアを整理・記録する方法を紹介するシリーズ。",
-    [item for item in ARTICLES if item["permalink"] == BLOG18_PERMALINK],
-    "音楽や映像など、好きなメディアを自分なりの方法で整理し、あとから活用できるようにする取り組みを紹介します。",
+    "音楽・マンガ・写真・映画などのメディアを整理・記録する方法を紹介する全4部作シリーズ。",
+    MEDIA_MANAGEMENT_ARTICLES,
+    "音楽、マンガ、映画・映像、Memento Database。メディアの種類に合わせて保存・整理・評価・記録する方法を、全4部作で紹介します。",
 )
 
 build_collection_page(
