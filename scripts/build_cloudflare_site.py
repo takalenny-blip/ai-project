@@ -27,6 +27,7 @@ BLOG17_SOURCE = ROOT / "docs/企画/BLOG-0017/BLOG-0017_GitHub_Pages用.html"
 BLOG18_SOURCE = ROOT / "docs/企画/BLOG-0018/BLOG-0018_GitHub_Pages用.html"
 BLOG19_SOURCE = ROOT / "docs/企画/BLOG-0019/BLOG-0019_GitHub_Pages用.html"
 BLOG20_SOURCE = ROOT / "docs/企画/BLOG-0020/BLOG-0020_GitHub_Pages用.html"
+BLOG21_SOURCE = ROOT / "docs/企画/BLOG-0021/BLOG-0021_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -97,6 +98,9 @@ BLOG19_DESCRIPTION = "お気に入りのマンガを選び、iPad・iPhoneで保
 BLOG20_TITLE = "生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する"
 BLOG20_PERMALINK = "ai-media-management-03-movie-video.html"
 BLOG20_DESCRIPTION = "映画・アニメ・ドラマなどの映像作品を、自分の評価で選び、DIGAとRECBOXに保存。録画作品の探し方、予約、視聴、長期保管まで、現在の映像管理の方法を紹介する。"
+BLOG21_TITLE = "生成AIで始めるメディア管理④Memento Database｜自分だけのメディア管理台帳を作る"
+BLOG21_PERMALINK = "ai-media-management-04-memento-database.html"
+BLOG21_DESCRIPTION = "Memento Databaseを使い、音楽アルバム、マンガ、TV音楽、番組や映画の視聴履歴、保存場所を自分で設計した台帳で管理。RECBOXが2台になった際の保存先項目の拡張例も紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -120,6 +124,7 @@ ARTICLES = [
     {"title": BLOG18_TITLE, "permalink": BLOG18_PERMALINK, "part": "メディア管理｜第1部・音楽", "description": BLOG18_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG19_TITLE, "permalink": BLOG19_PERMALINK, "part": "メディア管理｜第2部・マンガ", "description": BLOG19_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG20_TITLE, "permalink": BLOG20_PERMALINK, "part": "メディア管理｜第3部・映画・映像", "description": BLOG20_DESCRIPTION, "published_date": "2026-12-20"},
+    {"title": BLOG21_TITLE, "permalink": BLOG21_PERMALINK, "part": "メディア管理｜第4部・Memento Database", "description": BLOG21_DESCRIPTION, "published_date": "2026-12-20"},
 ]
 
 # BLOG-0017 is a public article and is included in ARTICLES with its publication date.
@@ -179,6 +184,7 @@ ARTICLE_COLLECTIONS = {
     BLOG18_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG19_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG20_PERMALINK: ("メディア管理", "media-management.html"),
+    BLOG21_PERMALINK: ("メディア管理", "media-management.html"),
 }
 
 RELATED_ARTICLE_PERMALINKS = {
@@ -202,6 +208,7 @@ RELATED_ARTICLE_PERMALINKS = {
     BLOG18_PERMALINK: (BLOG15_PERMALINK, BLOG19_PERMALINK),
     BLOG19_PERMALINK: (BLOG18_PERMALINK,),
     BLOG20_PERMALINK: (BLOG17_PERMALINK, BLOG19_PERMALINK),
+    BLOG21_PERMALINK: (BLOG18_PERMALINK, BLOG20_PERMALINK),
 }
 
 
@@ -473,6 +480,7 @@ blog17_html = BLOG17_SOURCE.read_text(encoding="utf-8")
 blog18_html = BLOG18_SOURCE.read_text(encoding="utf-8")
 blog19_html = BLOG19_SOURCE.read_text(encoding="utf-8")
 blog20_html = BLOG20_SOURCE.read_text(encoding="utf-8")
+blog21_html = BLOG21_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -1045,6 +1053,7 @@ page17 = article_variant(page, BLOG17_TITLE, BLOG17_PERMALINK, blog17_html)
 page18 = article_variant(page, BLOG18_TITLE, BLOG18_PERMALINK, blog18_html)
 page19 = article_variant(page, BLOG19_TITLE, BLOG19_PERMALINK, blog19_html)
 page20 = article_variant(page, BLOG20_TITLE, BLOG20_PERMALINK, blog20_html)
+page21 = article_variant(page, BLOG21_TITLE, BLOG21_PERMALINK, blog21_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -1065,6 +1074,7 @@ page20 = article_variant(page, BLOG20_TITLE, BLOG20_PERMALINK, blog20_html)
 (DIST / BLOG18_PERMALINK).write_text(page18, encoding="utf-8")
 (DIST / BLOG19_PERMALINK).write_text(page19, encoding="utf-8")
 (DIST / BLOG20_PERMALINK).write_text(page20, encoding="utf-8")
+(DIST / BLOG21_PERMALINK).write_text(page21, encoding="utf-8")
 
 # Fail the build if BLOG-0017 is missing from the public article index.
 if not any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
@@ -1437,12 +1447,7 @@ MEDIA_MANAGEMENT_ARTICLES = [
     next(item for item in ARTICLES if item["permalink"] == BLOG18_PERMALINK),
     next(item for item in ARTICLES if item["permalink"] == BLOG19_PERMALINK),
     next(item for item in ARTICLES if item["permalink"] == BLOG20_PERMALINK),
-    {
-        "part": "メディア管理｜第4部",
-        "title": "Memento Database",
-        "description": "音楽・マンガ・映画・ドラマ・TV番組などの情報を、自分の使い方に合わせたデータベースで記録・管理する方法を紹介します。",
-        "published": False,
-    },
+    next(item for item in ARTICLES if item["permalink"] == BLOG21_PERMALINK),
 ]
 
 build_collection_page(
