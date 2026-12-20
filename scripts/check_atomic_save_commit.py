@@ -8,6 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECT_CHAT_PREFIX = "直チャット/"
+# One-time exception: this exact malformed artifact was explicitly approved for deletion.
+# Remove this allowlist immediately after the cleanup PR merges.
+ONE_TIME_APPROVED_DELETIONS = {
+    "直チャット/2026-12-20_直チャット即時保存_2026-12-20T16-38-42.209541+0900.md",
+}
 RECORD_RE = re.compile(
     r"\d{4}-\d{2}-\d{2}_直チャット即時保存_"
     r"\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}(?:\.\d{6})?\+0900\.md$"
@@ -45,6 +50,8 @@ def validate_changed_paths(entries: list[tuple[str, str]]) -> tuple[bool, str]:
     if len(chat) != 1 or len(entries) != 1:
         return False, "direct-chat save commit must contain exactly one changed path and no sidecar files"
     status, path = chat[0]
+    if status == "D" and path in ONE_TIME_APPROVED_DELETIONS:
+        return True, "one-time explicitly approved deletion of the malformed direct-chat artifact"
     if status != "A":
         return False, "direct-chat originals may only be newly added; modification, deletion, and rename are prohibited"
     if not RECORD_RE.fullmatch(Path(path).name):
