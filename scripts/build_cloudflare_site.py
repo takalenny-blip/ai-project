@@ -24,6 +24,7 @@ BLOG14_SOURCE = ROOT / "docs/企画/BLOG-0014/BLOG-0014_GitHub_Pages用.html"
 BLOG15_SOURCE = ROOT / "docs/企画/BLOG-0015/BLOG-0015_GitHub_Pages用.html"
 BLOG16_SOURCE = ROOT / "docs/企画/BLOG-0016/BLOG-0016_GitHub_Pages用.html"
 BLOG17_SOURCE = ROOT / "docs/企画/BLOG-0017/BLOG-0017_GitHub_Pages用.html"
+BLOG18_SOURCE = ROOT / "docs/企画/BLOG-0018/BLOG-0018_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -85,6 +86,9 @@ BLOG16_DESCRIPTION = "HDL-AA4の保存容量不足をきっかけに、別のREC
 BLOG17_TITLE = "丸得情報｜RECBOXにHDD増設・第3回｜USB HDDを増設して録画番組を移動・再生する"
 BLOG17_PERMALINK = "marutoku-recbox-hdd-expansion-03.html"
 BLOG17_DESCRIPTION = "HVL-RS4に12TBのUSB HDDを増設し、本体HDDとの番組移動や再生、DIGAからの直接保存、旧RECBOXからの移動まで実機で検証。録画番組の保存先を広げる方法と注意点を紹介する。"
+BLOG18_TITLE = "生成AIで始めるメディア管理①音楽｜ディスコグラフィーのCSV化と音楽ファイル整理"
+BLOG18_PERMALINK = "ai-media-management-01-music.html"
+BLOG18_DESCRIPTION = "生成AIで作成したCSVを使い、好きなアーティスト約70組のディスコグラフィーを整理。Memento DatabaseとDiscMateの使い分けや、Audialsでの音楽ファイル管理など、楽曲情報と音楽ファイルを整理する方法を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -105,6 +109,7 @@ ARTICLES = [
     {"title": BLOG15_TITLE, "permalink": BLOG15_PERMALINK, "part": "たかのおすすめ｜音楽", "description": BLOG15_DESCRIPTION, "published_date": "2026-12-08"},
     {"title": BLOG16_TITLE, "permalink": BLOG16_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第2回", "description": BLOG16_DESCRIPTION, "published_date": "2026-12-16"},
     {"title": BLOG17_TITLE, "permalink": BLOG17_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第3回", "description": BLOG17_DESCRIPTION, "published_date": "2026-12-19"},
+    {"title": BLOG18_TITLE, "permalink": BLOG18_PERMALINK, "part": "メディア管理｜第1部・音楽", "description": BLOG18_DESCRIPTION, "published_date": "2026-12-20"},
 ]
 
 # BLOG-0017 is a public article and is included in ARTICLES with its publication date.
@@ -161,6 +166,7 @@ ARTICLE_COLLECTIONS = {
     BLOG15_PERMALINK: ("おすすめ（音楽）", "recommendations-music.html"),
     BLOG16_PERMALINK: ("丸得情報", "marutoku.html"),
     BLOG17_PERMALINK: ("丸得情報", "marutoku.html"),
+    BLOG18_PERMALINK: ("メディア管理", "media-management.html"),
 }
 
 RELATED_ARTICLE_PERMALINKS = {
@@ -181,6 +187,7 @@ RELATED_ARTICLE_PERMALINKS = {
     BLOG15_PERMALINK: (BLOG6_PERMALINK,),
     BLOG16_PERMALINK: (BLOG14_PERMALINK,),
     BLOG17_PERMALINK: (BLOG14_PERMALINK,),
+    BLOG18_PERMALINK: (BLOG15_PERMALINK,),
 }
 
 
@@ -418,7 +425,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -449,6 +456,7 @@ blog14_html = BLOG14_SOURCE.read_text(encoding="utf-8")
 blog15_html = BLOG15_SOURCE.read_text(encoding="utf-8")
 blog16_html = BLOG16_SOURCE.read_text(encoding="utf-8")
 blog17_html = BLOG17_SOURCE.read_text(encoding="utf-8")
+blog18_html = BLOG18_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -891,7 +899,7 @@ def article_variant(base_page, title, permalink, body_html):
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK, BLOG15_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
-        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK)
+        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK)
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
@@ -916,6 +924,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG15_PERMALINK: "たかのおすすめ｜音楽",
         BLOG16_PERMALINK: "丸得情報｜RECBOXにHDD増設・第2回",
         BLOG17_PERMALINK: "丸得情報｜RECBOXにHDD増設・第3回",
+        BLOG18_PERMALINK: "メディア管理｜第1部・音楽",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -941,6 +950,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG15_PERMALINK: BLOG15_DESCRIPTION,
         BLOG16_PERMALINK: BLOG16_DESCRIPTION,
         BLOG17_PERMALINK: BLOG17_DESCRIPTION,
+        BLOG18_PERMALINK: BLOG18_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -1002,6 +1012,7 @@ page14 = article_variant(page, BLOG14_TITLE, BLOG14_PERMALINK, blog14_html)
 page15 = article_variant(page, BLOG15_TITLE, BLOG15_PERMALINK, blog15_html)
 page16 = article_variant(page, BLOG16_TITLE, BLOG16_PERMALINK, blog16_html)
 page17 = article_variant(page, BLOG17_TITLE, BLOG17_PERMALINK, blog17_html)
+page18 = article_variant(page, BLOG18_TITLE, BLOG18_PERMALINK, blog18_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -1019,6 +1030,7 @@ page17 = article_variant(page, BLOG17_TITLE, BLOG17_PERMALINK, blog17_html)
 (DIST / BLOG15_PERMALINK).write_text(page15, encoding="utf-8")
 (DIST / BLOG16_PERMALINK).write_text(page16, encoding="utf-8")
 (DIST / BLOG17_PERMALINK).write_text(page17, encoding="utf-8")
+(DIST / BLOG18_PERMALINK).write_text(page18, encoding="utf-8")
 
 # Fail the build if BLOG-0017 is missing from the public article index.
 if not any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
@@ -1375,6 +1387,14 @@ build_collection_page(
     "印象に残った漫画や、読んで驚かされた作品を紹介します。",
 )
 build_collection_page(
+    "メディア管理",
+    "media-management.html",
+    "音楽・マンガ・写真・映画などのメディアを整理・記録する方法を紹介するシリーズ。",
+    [item for item in ARTICLES if item["permalink"] == BLOG18_PERMALINK],
+    "音楽や映像など、好きなメディアを自分なりの方法で整理し、あとから活用できるようにする取り組みを紹介します。",
+)
+
+build_collection_page(
     "丸得情報",
     "marutoku.html",
     "電気料金や家庭の節約など、暮らしに役立つ情報を紹介する記事一覧。",
@@ -1635,4 +1655,5 @@ print(f"built {DIST / BLOG14_PERMALINK}")
 print(f"built {DIST / BLOG15_PERMALINK}")
 print(f"built {DIST / BLOG16_PERMALINK}")
 print(f"built {DIST / BLOG17_PERMALINK}")
+print(f"built {DIST / BLOG18_PERMALINK}")
 print(f"images: {len(list((DIST / 'images').iterdir()))}")

@@ -474,7 +474,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-01.html": ("marutoku-003-choshu-battery-settings.html", "recommend-music-00002-trident-continue.html"),
             "recommend-music-00002-trident-continue.html": ("marutoku-recbox-hdd-expansion-01.html", "marutoku-recbox-hdd-expansion-02.html"),
             "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", "marutoku-recbox-hdd-expansion-03.html"),
-            "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", None),
+            "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", "ai-media-management-01-music.html"),
+            "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -494,6 +495,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "recommend-music-00002-trident-continue.html": ["recommend-music-00001-the-street-sliders.html"],
             "marutoku-recbox-hdd-expansion-02.html": ["marutoku-recbox-hdd-expansion-01.html"],
             "marutoku-recbox-hdd-expansion-03.html": ["marutoku-recbox-hdd-expansion-01.html"],
+            "ai-media-management-01-music.html": ["recommend-music-00002-trident-continue.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -513,6 +515,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "recommend-music-00002-trident-continue.html": "recommendations-music.html",
             "marutoku-recbox-hdd-expansion-02.html": "marutoku.html",
             "marutoku-recbox-hdd-expansion-03.html": "marutoku.html",
+            "ai-media-management-01-music.html": "media-management.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
@@ -604,6 +607,29 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             self.assertIn(f'href="{permalink}"', home)
             positions.append(home.index(f'href="{permalink}"'))
         self.assertEqual(positions, sorted(positions))
+
+
+    def test_blog_0018_music_article_is_published_and_listed(self):
+        permalink = "ai-media-management-01-music.html"
+        title = "生成AIで始めるメディア管理①音楽｜ディスコグラフィーのCSV化と音楽ファイル整理"
+        article = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn(f"<title>{title}</title>", article)
+        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
+        self.assertIn("好きなアーティスト約70組", article)
+        self.assertIn("Gemini", article)
+        self.assertIn("DiscMate", article)
+        self.assertIn("Audials", article)
+        self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', article)
+        self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+
+        collection = (DIST / "media-management.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>メディア管理</h1>", collection)
+        self.assertIn(f'href="{permalink}"', collection)
+
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<time datetime="2026-12-20">', home)
+        self.assertIn(f'href="{permalink}"', home)
+        self.assertLess(home.index(f'href="{permalink}"'), home.index('href="marutoku-recbox-hdd-expansion-03.html"'))
 
 
 if __name__ == "__main__":
