@@ -1,3 +1,9 @@
+# 直チャット保存要求
+
+## 保存対象種別
+会話記録
+
+## 本文
 > From: https://chatgpt.com/c/6b275471-e1d8-83ee-aee4-2edc13f8581b
 
 # chatgpt response
