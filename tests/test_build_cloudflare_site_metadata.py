@@ -475,7 +475,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "recommend-music-00002-trident-continue.html": ("marutoku-recbox-hdd-expansion-01.html", "marutoku-recbox-hdd-expansion-02.html"),
             "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", "marutoku-recbox-hdd-expansion-03.html"),
             "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", "ai-media-management-01-music.html"),
-            "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", None),
+            "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"),
+            "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -495,7 +496,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "recommend-music-00002-trident-continue.html": ["recommend-music-00001-the-street-sliders.html"],
             "marutoku-recbox-hdd-expansion-02.html": ["marutoku-recbox-hdd-expansion-01.html"],
             "marutoku-recbox-hdd-expansion-03.html": ["marutoku-recbox-hdd-expansion-01.html"],
-            "ai-media-management-01-music.html": ["recommend-music-00002-trident-continue.html"],
+            "ai-media-management-01-music.html": ["recommend-music-00002-trident-continue.html", "ai-media-management-02-manga.html"],
+            "ai-media-management-02-manga.html": ["ai-media-management-01-music.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -516,6 +518,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-02.html": "marutoku.html",
             "marutoku-recbox-hdd-expansion-03.html": "marutoku.html",
             "ai-media-management-01-music.html": "media-management.html",
+            "ai-media-management-02-manga.html": "media-management.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
@@ -625,12 +628,47 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         collection = (DIST / "media-management.html").read_text(encoding="utf-8")
         self.assertIn("<h1>メディア管理</h1>", collection)
         self.assertIn(f'href="{permalink}"', collection)
+        self.assertEqual(collection.count('<article class="collection-card">'), 4)
+        self.assertIn("生成AIで始めるメディア管理②マンガ", collection)
+        self.assertIn("映画・映像管理", collection)
+        self.assertIn("Memento Database", collection)
+        self.assertEqual(collection.count("公開準備中"), 2)
+        self.assertNotIn('href="マンガ管理"', collection)
+        self.assertNotIn('href="映画・映像管理"', collection)
+        self.assertNotIn('href="Memento Database"', collection)
 
         home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<h2 class="home-group-title" id="home-media-title">メディア管理</h2>', home)
+        self.assertIn('href="media-management.html"', home)
+        self.assertIn("メディア管理｜全4部作", home)
         self.assertIn('<time datetime="2026-12-20">', home)
         self.assertIn(f'href="{permalink}"', home)
         self.assertLess(home.index(f'href="{permalink}"'), home.index('href="marutoku-recbox-hdd-expansion-03.html"'))
 
+
+
+    def test_blog_0019_manga_article_is_published_and_listed(self):
+        permalink = "ai-media-management-02-manga.html"
+        title = "生成AIで始めるメディア管理②マンガ｜お気に入り作品の保存・整理と読書環境づくり"
+        article = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn(f"<title>{title}</title>", article)
+        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
+        self.assertIn("マンガビューワー", article)
+        self.assertIn("DearMob", article)
+        self.assertIn("Memento Database", article)
+        self.assertIn("Perfect Viewer", article)
+        self.assertIn("利用規約や権利関係を確認する必要がある", article)
+        self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', article)
+        self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+
+        collection = (DIST / "media-management.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', collection)
+        self.assertEqual(collection.count("公開準備中"), 2)
+
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<h2 class="home-group-title" id="home-media-title">メディア管理</h2>', home)
+        self.assertIn('<time datetime="2026-12-20">', home)
+        self.assertIn(f'href="{permalink}"', home)
 
 if __name__ == "__main__":
     unittest.main()
