@@ -476,7 +476,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-02.html": ("recommend-music-00002-trident-continue.html", "marutoku-recbox-hdd-expansion-03.html"),
             "marutoku-recbox-hdd-expansion-03.html": ("marutoku-recbox-hdd-expansion-02.html", "ai-media-management-01-music.html"),
             "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"),
-            "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", None),
+            "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"),
+            "ai-media-management-03-movie-video.html": ("ai-media-management-02-manga.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -498,6 +499,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-03.html": ["marutoku-recbox-hdd-expansion-01.html"],
             "ai-media-management-01-music.html": ["recommend-music-00002-trident-continue.html", "ai-media-management-02-manga.html"],
             "ai-media-management-02-manga.html": ["ai-media-management-01-music.html"],
+            "ai-media-management-03-movie-video.html": ["marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -519,6 +521,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "marutoku-recbox-hdd-expansion-03.html": "marutoku.html",
             "ai-media-management-01-music.html": "media-management.html",
             "ai-media-management-02-manga.html": "media-management.html",
+            "ai-media-management-03-movie-video.html": "media-management.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
@@ -632,7 +635,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("生成AIで始めるメディア管理②マンガ", collection)
         self.assertIn("映画・映像管理", collection)
         self.assertIn("Memento Database", collection)
-        self.assertEqual(collection.count("公開準備中"), 2)
+        self.assertEqual(collection.count("公開準備中"), 1)
         self.assertNotIn('href="マンガ管理"', collection)
         self.assertNotIn('href="映画・映像管理"', collection)
         self.assertNotIn('href="Memento Database"', collection)
@@ -663,12 +666,36 @@ class ArticleSeoMetadataTests(unittest.TestCase):
 
         collection = (DIST / "media-management.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{permalink}"', collection)
-        self.assertEqual(collection.count("公開準備中"), 2)
+        self.assertEqual(collection.count("公開準備中"), 1)
 
         home = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertIn('<h2 class="home-group-title" id="home-media-title">メディア管理</h2>', home)
         self.assertIn('<time datetime="2026-12-20">', home)
         self.assertIn(f'href="{permalink}"', home)
+
+
+
+    def test_blog_0020_movie_video_article_is_published_and_listed(self):
+        permalink = "ai-media-management-03-movie-video.html"
+        title = "生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する"
+        article = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn(f"<title>{title}</title>", article)
+        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
+        self.assertIn("DIGAとRECBOXを使い分ける", article)
+        self.assertIn('href="marutoku-recbox-diga.html"', article)
+        self.assertIn('href="marutoku-recbox-hdd-expansion-01.html"', article)
+        self.assertIn('href="marutoku-recbox-hdd-expansion-02.html"', article)
+        self.assertIn('href="marutoku-recbox-hdd-expansion-03.html"', article)
+        self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', article)
+        self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+
+        collection = (DIST / "media-management.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', collection)
+        self.assertEqual(collection.count("公開準備中"), 1)
+
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', home)
+        self.assertIn('<time datetime="2026-12-20">', home)
 
 if __name__ == "__main__":
     unittest.main()
