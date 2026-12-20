@@ -26,6 +26,7 @@ BLOG16_SOURCE = ROOT / "docs/企画/BLOG-0016/BLOG-0016_GitHub_Pages用.html"
 BLOG17_SOURCE = ROOT / "docs/企画/BLOG-0017/BLOG-0017_GitHub_Pages用.html"
 BLOG18_SOURCE = ROOT / "docs/企画/BLOG-0018/BLOG-0018_GitHub_Pages用.html"
 BLOG19_SOURCE = ROOT / "docs/企画/BLOG-0019/BLOG-0019_GitHub_Pages用.html"
+BLOG20_SOURCE = ROOT / "docs/企画/BLOG-0020/BLOG-0020_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -93,6 +94,9 @@ BLOG18_DESCRIPTION = "生成AIで作成したCSVを使い、好きなアーテ�
 BLOG19_TITLE = "生成AIで始めるメディア管理②マンガ｜お気に入り作品の保存・整理と読書環境づくり"
 BLOG19_PERMALINK = "ai-media-management-02-manga.html"
 BLOG19_DESCRIPTION = "お気に入りのマンガを選び、iPad・iPhoneで保存。DearMobでPCへ移し、作品別フォルダやMemento Databaseで整理し、SDカードとAndroidでも読める環境を整える方法を紹介する。"
+BLOG20_TITLE = "生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する"
+BLOG20_PERMALINK = "ai-media-management-03-movie-video.html"
+BLOG20_DESCRIPTION = "映画・アニメ・ドラマなどの映像作品を、自分の評価で選び、DIGAとRECBOXに保存。録画作品の探し方、予約、視聴、長期保管まで、現在の映像管理の方法を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -115,6 +119,7 @@ ARTICLES = [
     {"title": BLOG17_TITLE, "permalink": BLOG17_PERMALINK, "part": "丸得情報｜RECBOXにHDD増設・第3回", "description": BLOG17_DESCRIPTION, "published_date": "2026-12-19"},
     {"title": BLOG18_TITLE, "permalink": BLOG18_PERMALINK, "part": "メディア管理｜第1部・音楽", "description": BLOG18_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG19_TITLE, "permalink": BLOG19_PERMALINK, "part": "メディア管理｜第2部・マンガ", "description": BLOG19_DESCRIPTION, "published_date": "2026-12-20"},
+    {"title": BLOG20_TITLE, "permalink": BLOG20_PERMALINK, "part": "メディア管理｜第3部・映画・映像", "description": BLOG20_DESCRIPTION, "published_date": "2026-12-20"},
 ]
 
 # BLOG-0017 is a public article and is included in ARTICLES with its publication date.
@@ -173,6 +178,7 @@ ARTICLE_COLLECTIONS = {
     BLOG17_PERMALINK: ("丸得情報", "marutoku.html"),
     BLOG18_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG19_PERMALINK: ("メディア管理", "media-management.html"),
+    BLOG20_PERMALINK: ("メディア管理", "media-management.html"),
 }
 
 RELATED_ARTICLE_PERMALINKS = {
@@ -195,6 +201,7 @@ RELATED_ARTICLE_PERMALINKS = {
     BLOG17_PERMALINK: (BLOG14_PERMALINK,),
     BLOG18_PERMALINK: (BLOG15_PERMALINK, BLOG19_PERMALINK),
     BLOG19_PERMALINK: (BLOG18_PERMALINK,),
+    BLOG20_PERMALINK: (BLOG17_PERMALINK, BLOG19_PERMALINK),
 }
 
 
@@ -432,7 +439,7 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -465,6 +472,7 @@ blog16_html = BLOG16_SOURCE.read_text(encoding="utf-8")
 blog17_html = BLOG17_SOURCE.read_text(encoding="utf-8")
 blog18_html = BLOG18_SOURCE.read_text(encoding="utf-8")
 blog19_html = BLOG19_SOURCE.read_text(encoding="utf-8")
+blog20_html = BLOG20_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -917,7 +925,7 @@ def article_variant(base_page, title, permalink, body_html):
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK, BLOG15_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
-        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK, BLOG19_PERMALINK)
+        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK, BLOG19_PERMALINK, BLOG20_PERMALINK)
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
@@ -944,6 +952,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG17_PERMALINK: "丸得情報｜RECBOXにHDD増設・第3回",
         BLOG18_PERMALINK: "メディア管理｜第1部・音楽",
         BLOG19_PERMALINK: "メディア管理｜第2部・マンガ",
+        BLOG20_PERMALINK: "メディア管理｜第3部・映画・映像",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -971,6 +980,7 @@ def article_variant(base_page, title, permalink, body_html):
         BLOG17_PERMALINK: BLOG17_DESCRIPTION,
         BLOG18_PERMALINK: BLOG18_DESCRIPTION,
         BLOG19_PERMALINK: BLOG19_DESCRIPTION,
+        BLOG20_PERMALINK: BLOG20_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -1034,6 +1044,7 @@ page16 = article_variant(page, BLOG16_TITLE, BLOG16_PERMALINK, blog16_html)
 page17 = article_variant(page, BLOG17_TITLE, BLOG17_PERMALINK, blog17_html)
 page18 = article_variant(page, BLOG18_TITLE, BLOG18_PERMALINK, blog18_html)
 page19 = article_variant(page, BLOG19_TITLE, BLOG19_PERMALINK, blog19_html)
+page20 = article_variant(page, BLOG20_TITLE, BLOG20_PERMALINK, blog20_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -1053,6 +1064,7 @@ page19 = article_variant(page, BLOG19_TITLE, BLOG19_PERMALINK, blog19_html)
 (DIST / BLOG17_PERMALINK).write_text(page17, encoding="utf-8")
 (DIST / BLOG18_PERMALINK).write_text(page18, encoding="utf-8")
 (DIST / BLOG19_PERMALINK).write_text(page19, encoding="utf-8")
+(DIST / BLOG20_PERMALINK).write_text(page20, encoding="utf-8")
 
 # Fail the build if BLOG-0017 is missing from the public article index.
 if not any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
@@ -1424,12 +1436,7 @@ build_collection_page(
 MEDIA_MANAGEMENT_ARTICLES = [
     next(item for item in ARTICLES if item["permalink"] == BLOG18_PERMALINK),
     next(item for item in ARTICLES if item["permalink"] == BLOG19_PERMALINK),
-    {
-        "part": "メディア管理｜第3部",
-        "title": "映画・映像管理",
-        "description": "映画・アニメ・ドラマなどの映像作品を、DIGA・RECBOXで保存し、録画予定・視聴・保管まで管理する方法を紹介します。",
-        "published": False,
-    },
+    next(item for item in ARTICLES if item["permalink"] == BLOG20_PERMALINK),
     {
         "part": "メディア管理｜第4部",
         "title": "Memento Database",
