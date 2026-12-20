@@ -125,10 +125,12 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         articles = (DIST / "articles.html").read_text(encoding="utf-8")
         html_sitemap = (DIST / "sitemap.html").read_text(encoding="utf-8")
         xml_sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-        for public_index in (homepage, collection, articles, html_sitemap, xml_sitemap):
+        # The homepage shows only the three newest cards; BLOG-0020 now
+        # naturally displaces BLOG-0017 there, while full indexes retain it.
+        for public_index in (collection, articles, html_sitemap, xml_sitemap):
             self.assertIn(blog17_permalink, public_index)
 
-        self.assertIn("2026-12-19", homepage)
+        self.assertIn("2026-12-19", articles)
         self.assertIn(blog17_permalink, collection)
 
     def test_blog_0004_four_panel_manga_is_rendered(self):
