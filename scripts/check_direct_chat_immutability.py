@@ -39,6 +39,13 @@ def is_direct_chat_path(path: str) -> bool:
     return PurePosixPath(path).parts[:1] == ("直チャット",)
 
 
+# One-time exception: this exact malformed artifact was explicitly approved for deletion.
+# Remove this allowlist immediately after the cleanup PR merges.
+ONE_TIME_APPROVED_DELETIONS = {
+    "直チャット/2026-12-20_直チャット即時保存_2026-12-20T16-38-42.209541+0900.md",
+}
+
+
 def violations(records: list[tuple[str, tuple[str, ...]]]) -> list[str]:
     failures: list[str] = []
     for status, paths in records:
@@ -47,6 +54,8 @@ def violations(records: list[tuple[str, tuple[str, ...]]]) -> list[str]:
             continue
         # Only a genuinely new file is permitted. M/D/T and any rename/copy
         # involving the protected directory must fail.
+        if status == "D" and len(affected) == 1 and affected[0] in ONE_TIME_APPROVED_DELETIONS:
+            continue
         if status != "A":
             failures.append(f"{status}: " + " -> ".join(affected))
     return failures

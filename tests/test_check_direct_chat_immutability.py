@@ -19,6 +19,12 @@ class DirectChatImmutabilityTests(unittest.TestCase):
             ["D: 直チャット/old.md"],
         )
 
+    def test_explicitly_approved_one_time_malformed_file_deletion_is_allowed(self):
+        self.assertEqual(
+            violations([("D", ("直チャット/2026-12-20_直チャット即時保存_2026-12-20T16-38-42.209541+0900.md",))]),
+            [],
+        )
+
     def test_rename_from_protected_folder_is_rejected(self):
         self.assertEqual(
             violations([("R100", ("直チャット/old.md", "archive/old.md"))]),
