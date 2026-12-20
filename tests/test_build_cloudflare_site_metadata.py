@@ -133,6 +133,19 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("2026-12-19", articles)
         self.assertIn(blog17_permalink, collection)
 
+        # BLOG-0020 is the newest media-management article and must be
+        # generated with its approved title, canonical URL, and category link.
+        blog20_permalink = "ai-media-management-03-movie-video.html"
+        blog20 = (DIST / blog20_permalink).read_text(encoding="utf-8")
+        self.assertIn("<title>生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する</title>", blog20)
+        self.assertIn(f'<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/{blog20_permalink}">', blog20)
+        self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', blog20)
+        self.assertIn('href="marutoku-recbox-diga.html"', blog20)
+        self.assertEqual(blog20.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+        self.assertIn(blog20_permalink, (DIST / "media-management.html").read_text(encoding="utf-8"))
+        self.assertIn(blog20_permalink, (DIST / "articles.html").read_text(encoding="utf-8"))
+        self.assertIn(blog20_permalink, (DIST / "sitemap.xml").read_text(encoding="utf-8"))
+
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
         self.assertIn('<figure class="blog4-manga">', html)
