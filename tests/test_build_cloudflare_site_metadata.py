@@ -103,7 +103,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("a8mat=4BGTLL+7HPDTE+2HOM+BWGDT", html)
         self.assertIn("https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/6698/00000009537498_a01.jpg?_ex=64x64", html)
         self.assertIn("https://www17.a8.net/0.gif?a8mat=4BGTLL+7HPDTE+2HOM+BWGDT", html)
-        self.assertIn('href="marutoku-recbox-diga.html"', html)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-diga.html"', html)
         self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', html)
         self.assertEqual(html.count("<h2>AIとの協働を、もっと続けていくために</h2>"), 1)
         # BLOG-0017 is now public: canonical page, article lists, and sitemaps
@@ -139,7 +139,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("<title>生成AIで始めるメディア管理③映画・映像｜DIGAとRECBOXで録画番組を保存・整理する</title>", blog20)
         self.assertIn(f'<link rel="canonical" href="https://takalenny-blip.github.io/ai-project/{blog20_permalink}">', blog20)
         self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', blog20)
-        self.assertIn('href="marutoku-recbox-diga.html"', blog20)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-diga.html"', blog20)
         self.assertEqual(blog20.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
         self.assertIn(blog20_permalink, (DIST / "media-management.html").read_text(encoding="utf-8"))
         self.assertIn(blog20_permalink, (DIST / "articles.html").read_text(encoding="utf-8"))
@@ -660,7 +660,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn("メディア管理｜全4部作", home)
         self.assertIn('<time datetime="2026-12-20">', home)
         self.assertIn(f'href="{permalink}"', home)
-        self.assertLess(home.index(f'href="{permalink}"'), home.index('href="marutoku-recbox-hdd-expansion-03.html"'))
+        self.assertLess(home.index(f'href="{permalink}"'), home.index('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-03.html"'))
 
 
 
@@ -696,10 +696,10 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn(f"<title>{title}</title>", article)
         self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
         self.assertIn("DIGAとRECBOXを使い分ける", article)
-        self.assertIn('href="marutoku-recbox-diga.html"', article)
-        self.assertIn('href="marutoku-recbox-hdd-expansion-01.html"', article)
-        self.assertIn('href="marutoku-recbox-hdd-expansion-02.html"', article)
-        self.assertIn('href="marutoku-recbox-hdd-expansion-03.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-diga.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-01.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-02.html"', article)
+        self.assertIn('href="https://takalenny-blip.github.io/ai-project/marutoku-recbox-hdd-expansion-03.html"', article)
         self.assertIn('href="media-management.html">メディア管理の記事一覧を見る</a>', article)
         self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
 
