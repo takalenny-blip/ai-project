@@ -714,6 +714,31 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn(f'href="{permalink}"', home)
         self.assertIn('<time datetime="2026-12-20">', home)
 
+
+    def test_blog_0022_todo_article_is_published_and_listed(self):
+        permalink = "recommend-apps-00001-smartphone-todo-management.html"
+        title = "たかのおすすめ（アプリ等）｜TODO管理はスマホのメモとリマインくんで！日時の有無で使い分ける方法"
+        article = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn(f"<title>{title}</title>", article)
+        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
+        self.assertIn("Redmi Note 10T", article)
+        self.assertIn("リマインくん", article)
+        self.assertIn("Mi Band 5", article)
+        self.assertIn('href="recommendations-apps.html">おすすめ（アプリ等）</a>', article)
+        self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+
+        collection = (DIST / "recommendations-apps.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', collection)
+        self.assertIn(title, collection)
+        self.assertEqual(collection.count("公開準備中"), 0)
+
+        recommendations = (DIST / "recommendations.html").read_text(encoding="utf-8")
+        self.assertIn('href="recommendations-apps.html"', recommendations)
+
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', home)
+        self.assertIn('<time datetime="2026-12-21">', home)
+
     def test_blog_0021_memento_database_article_is_published_and_listed(self):
         permalink = "ai-media-management-04-memento-database.html"
         title = "生成AIで始めるメディア管理④Memento Database｜自分だけのメディア管理台帳を作る"
