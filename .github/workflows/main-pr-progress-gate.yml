@@ -122,9 +122,9 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-      - name: Build isolated BLOG-0022 preview for browser inspection
+      - name: Test and build isolated BLOG-0022 preview for browser inspection
         if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'blog-0022-save-approved-final'
-        run: python3 scripts/build_cloudflare_site.py
+        run: python3 -m unittest discover -s tests -p 'test_build_cloudflare_site_metadata.py' -k blog_0022 -v
 
       - name: Upload isolated BLOG-0022 preview artifact
         if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'blog-0022-save-approved-final'
