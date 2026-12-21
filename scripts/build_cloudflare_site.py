@@ -28,6 +28,7 @@ BLOG18_SOURCE = ROOT / "docs/企画/BLOG-0018/BLOG-0018_GitHub_Pages用.html"
 BLOG19_SOURCE = ROOT / "docs/企画/BLOG-0019/BLOG-0019_GitHub_Pages用.html"
 BLOG20_SOURCE = ROOT / "docs/企画/BLOG-0020/BLOG-0020_GitHub_Pages用.html"
 BLOG21_SOURCE = ROOT / "docs/企画/BLOG-0021/BLOG-0021_GitHub_Pages用.html"
+BLOG22_SOURCE = ROOT / "docs/企画/BLOG-0022/BLOG-0022_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -101,6 +102,9 @@ BLOG20_DESCRIPTION = "映画・アニメ・ドラマなどの映像作品を、�
 BLOG21_TITLE = "生成AIで始めるメディア管理④Memento Database｜自分だけのメディア管理台帳を作る"
 BLOG21_PERMALINK = "ai-media-management-04-memento-database.html"
 BLOG21_DESCRIPTION = "Memento Databaseを使い、音楽アルバム、マンガ、TV音楽、番組や映画の視聴履歴、保存場所を自分で設計した台帳で管理。RECBOXが2台になった際の保存先項目の拡張例も紹介する。"
+BLOG22_TITLE = "たかのおすすめ（アプリ等）｜TODO管理はスマホのメモとリマインくんで！日時の有無で使い分ける方法"
+BLOG22_PERMALINK = "recommend-apps-00001-smartphone-todo-management.html"
+BLOG22_DESCRIPTION = "スマホのメモとLINEのリマインくんを日時の有無で使い分け、Mi Band 5の通知も活用。専用TODOアプリに頼らない、実体験に基づく管理方法を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -125,6 +129,7 @@ ARTICLES = [
     {"title": BLOG19_TITLE, "permalink": BLOG19_PERMALINK, "part": "メディア管理｜第2部・マンガ", "description": BLOG19_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG20_TITLE, "permalink": BLOG20_PERMALINK, "part": "メディア管理｜第3部・映画・映像", "description": BLOG20_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG21_TITLE, "permalink": BLOG21_PERMALINK, "part": "メディア管理｜第4部・Memento Database", "description": BLOG21_DESCRIPTION, "published_date": "2026-12-20"},
+    {"title": BLOG22_TITLE, "permalink": BLOG22_PERMALINK, "part": "たかのおすすめ｜アプリ等", "description": BLOG22_DESCRIPTION, "published_date": "2026-12-21"},
 ]
 
 # BLOG-0017 is a public article and is included in ARTICLES with its publication date.
@@ -185,6 +190,7 @@ ARTICLE_COLLECTIONS = {
     BLOG19_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG20_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG21_PERMALINK: ("メディア管理", "media-management.html"),
+    BLOG22_PERMALINK: ("おすすめ（アプリ等）", "recommendations-apps.html"),
 }
 
 RELATED_ARTICLE_PERMALINKS = {
@@ -250,6 +256,7 @@ def render_recommendation_banner():
       <a class="series-link" href="recommendations-music.html">おすすめ（音楽）</a>
       <a class="series-link" href="recommendations-movie.html">おすすめ（映画）</a>
       <a class="series-link" href="recommendations-manga.html">おすすめ（漫画）</a>
+      <a class="series-link" href="recommendations-apps.html">おすすめ（アプリ等）</a>
       <a class="series-link series-link-all" href="articles.html">すべての記事</a>
     </nav>
   </div>
@@ -266,6 +273,24 @@ def render_manga_recommendation_banner():
       <a class="series-link" href="recommendations-music.html">おすすめ（音楽）</a>
       <a class="series-link" href="recommendations-movie.html">おすすめ（映画）</a>
       <a class="series-link" href="recommendations-manga.html" aria-current="page">おすすめ（漫画）</a>
+      <a class="series-link" href="recommendations-apps.html">おすすめ（アプリ等）</a>
+      <a class="series-link series-link-all" href="articles.html">すべての記事</a>
+    </nav>
+  </div>
+</section>"""
+
+
+def render_apps_recommendation_banner():
+    return """<section class="series-banner" aria-labelledby="recommendation-title">
+  <div class="series-banner-inner">
+    <p class="series-kicker">たかのおすすめ｜アプリ等</p>
+    <h2 class="series-title" id="recommendation-title">自分が使ってよかったものを紹介</h2>
+    <p class="series-description">実際に使って便利だと感じたアプリやサービスを紹介します。</p>
+    <nav class="series-links" aria-label="おすすめカテゴリー">
+      <a class="series-link" href="recommendations-music.html">おすすめ（音楽）</a>
+      <a class="series-link" href="recommendations-movie.html">おすすめ（映画）</a>
+      <a class="series-link" href="recommendations-manga.html">おすすめ（漫画）</a>
+      <a class="series-link" href="recommendations-apps.html" aria-current="page">おすすめ（アプリ等）</a>
       <a class="series-link series-link-all" href="articles.html">すべての記事</a>
     </nav>
   </div>
@@ -302,7 +327,8 @@ def render_sidebar():
       <li><a href="marutoku.html">丸得情報</a></li>
       <li><a href="recommendations-music.html">おすすめ（音楽）</a></li>
       <li><a href="recommendations-movie.html">おすすめ（映画）</a></li>
-      <li><a href="recommendations-manga.html">おすすめ（漫画）</a></li>"""
+      <li><a href="recommendations-manga.html">おすすめ（漫画）</a></li>
+      <li><a href="recommendations-apps.html">おすすめ（アプリ等）</a></li>"""
     return f"""<aside class="profile" aria-label="ブログ案内">
   <p class="profile-label">PROFILE</p>
   <div class="profile-icon" aria-hidden="true">た</div>
@@ -445,7 +471,7 @@ def render_blog8_markdown(markdown_text):
         output.append("</tbody></table>")
     return "\n".join(output)
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE, BLOG21_SOURCE, BLOG22_SOURCE):
 
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
@@ -481,6 +507,7 @@ blog18_html = BLOG18_SOURCE.read_text(encoding="utf-8")
 blog19_html = BLOG19_SOURCE.read_text(encoding="utf-8")
 blog20_html = BLOG20_SOURCE.read_text(encoding="utf-8")
 blog21_html = BLOG21_SOURCE.read_text(encoding="utf-8")
+blog22_html = BLOG22_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -934,6 +961,7 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK, BLOG15_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
+        else render_apps_recommendation_banner() if permalink == BLOG22_PERMALINK
         else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK, BLOG19_PERMALINK, BLOG20_PERMALINK)
         else render_series_banner(permalink)
     )
@@ -962,6 +990,8 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
         BLOG18_PERMALINK: "メディア管理｜第1部・音楽",
         BLOG19_PERMALINK: "メディア管理｜第2部・マンガ",
         BLOG20_PERMALINK: "メディア管理｜第3部・映画・映像",
+        BLOG21_PERMALINK: "メディア管理｜第4部・Memento Database",
+        BLOG22_PERMALINK: "たかのおすすめ｜アプリ等",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -990,6 +1020,8 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
         BLOG18_PERMALINK: BLOG18_DESCRIPTION,
         BLOG19_PERMALINK: BLOG19_DESCRIPTION,
         BLOG20_PERMALINK: BLOG20_DESCRIPTION,
+        BLOG21_PERMALINK: BLOG21_DESCRIPTION,
+        BLOG22_PERMALINK: BLOG22_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -1059,6 +1091,7 @@ page18 = article_variant(page, BLOG18_TITLE, BLOG18_PERMALINK, blog18_html)
 page19 = article_variant(page, BLOG19_TITLE, BLOG19_PERMALINK, blog19_html)
 page20 = article_variant(page, BLOG20_TITLE, BLOG20_PERMALINK, blog20_html)
 page21 = article_variant(page, BLOG21_TITLE, BLOG21_PERMALINK, blog21_html)
+page22 = article_variant(page, BLOG22_TITLE, BLOG22_PERMALINK, blog22_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -1080,6 +1113,7 @@ page21 = article_variant(page, BLOG21_TITLE, BLOG21_PERMALINK, blog21_html)
 (DIST / BLOG19_PERMALINK).write_text(page19, encoding="utf-8")
 (DIST / BLOG20_PERMALINK).write_text(page20, encoding="utf-8")
 (DIST / BLOG21_PERMALINK).write_text(page21, encoding="utf-8")
+(DIST / BLOG22_PERMALINK).write_text(page22, encoding="utf-8")
 
 
 # Fail the build if BLOG-0017 is missing from the public article index.
@@ -1426,6 +1460,7 @@ build_collection_page(
         ("おすすめ（音楽）", "公開中の音楽記事を一覧で紹介します。", "recommendations-music.html"),
         ("おすすめ（映画）", "公開中の映画記事を一覧で紹介します。", "recommendations-movie.html"),
         ("おすすめ（漫画）", "公開中の漫画記事を一覧で紹介します。", "recommendations-manga.html"),
+        ("おすすめ（アプリ等）", "実際に使って便利だと感じたアプリやサービスを紹介します。", "recommendations-apps.html"),
     ],
 )
 build_collection_page(
@@ -1448,6 +1483,14 @@ build_collection_page(
     "たかのおすすめ漫画の記事一覧。",
     [item for item in ARTICLES if item["permalink"] == BLOG10_PERMALINK],
     "印象に残った漫画や、読んで驚かされた作品を紹介します。",
+)
+
+build_collection_page(
+    "おすすめ（アプリ等）",
+    "recommendations-apps.html",
+    "たかが実際に使っているアプリやサービスを紹介する記事一覧。",
+    [item for item in ARTICLES if item["permalink"] == BLOG22_PERMALINK],
+    "実際に使って便利だと感じたアプリやサービスを紹介します。",
 )
 MEDIA_MANAGEMENT_ARTICLES = [
     next(item for item in ARTICLES if item["permalink"] == BLOG18_PERMALINK),
