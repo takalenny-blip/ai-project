@@ -131,7 +131,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: blog-0022-preview
-          path: dist/preview-recommend-apps-00001-smartphone-todo-management.html
+          path: |
+            dist/preview-recommend-apps-00001-smartphone-todo-management.html
+            dist/images/taka-blog-banner.jpg
           if-no-files-found: error
           retention-days: 3
 
