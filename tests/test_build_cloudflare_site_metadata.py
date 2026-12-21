@@ -492,7 +492,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"),
             "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"),
             "ai-media-management-03-movie-video.html": ("ai-media-management-02-manga.html", "ai-media-management-04-memento-database.html"),
-            "ai-media-management-04-memento-database.html": ("ai-media-management-03-movie-video.html", None),
+            "ai-media-management-04-memento-database.html": ("ai-media-management-03-movie-video.html", "recommend-apps-00001-smartphone-todo-management.html"),
+            "recommend-apps-00001-smartphone-todo-management.html": ("ai-media-management-04-memento-database.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -516,6 +517,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-02-manga.html": ["ai-media-management-01-music.html"],
             "ai-media-management-03-movie-video.html": ["marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"],
             "ai-media-management-04-memento-database.html": ["ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"],
+            "recommend-apps-00001-smartphone-todo-management.html": [],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -539,6 +541,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-02-manga.html": "media-management.html",
             "ai-media-management-03-movie-video.html": "media-management.html",
             "ai-media-management-04-memento-database.html": "media-management.html",
+            "recommend-apps-00001-smartphone-todo-management.html": "recommendations-apps.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
@@ -713,6 +716,31 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         home = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{permalink}"', home)
         self.assertIn('<time datetime="2026-12-20">', home)
+
+
+    def test_blog_0022_todo_article_is_published_and_listed(self):
+        permalink = "recommend-apps-00001-smartphone-todo-management.html"
+        title = "たかのおすすめ（アプリ等）｜TODO管理はスマホのメモとリマインくんで！日時の有無で使い分ける方法"
+        article = (DIST / permalink).read_text(encoding="utf-8")
+        self.assertIn(f"<title>{title}</title>", article)
+        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', article)
+        self.assertIn("Redmi Note 10T", article)
+        self.assertIn("リマインくん", article)
+        self.assertIn("Mi Band 5", article)
+        self.assertIn('href="recommendations-apps.html">おすすめ（アプリ等）</a>', article)
+        self.assertEqual(article.count('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"'), 1)
+
+        collection = (DIST / "recommendations-apps.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', collection)
+        self.assertIn(title, collection)
+        self.assertEqual(collection.count("公開準備中"), 0)
+
+        recommendations = (DIST / "recommendations.html").read_text(encoding="utf-8")
+        self.assertIn('href="recommendations-apps.html"', recommendations)
+
+        home = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{permalink}"', home)
+        self.assertIn('<time datetime="2026-12-21">', home)
 
     def test_blog_0021_memento_database_article_is_published_and_listed(self):
         permalink = "ai-media-management-04-memento-database.html"

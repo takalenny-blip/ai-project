@@ -50,7 +50,7 @@ def main() -> int:
     require(content["operating_rule"], "rules/直チャット保存.md", "chat operation rule route")
     require(content["operating_rule"], "rules/ブログ制作.md", "blog operation rule route")
     require(content["chat_rule"], "scripts/save_direct_chat.py", "single-file save processor")
-    require(content["blog_rule"], "Blogger掲載用HTML整形規約", "blog operation rule remains available")
+    require(content["blog_rule"], "GitHub Pages掲載用HTML化", "blog operation rule remains available")
     require(content["rules_readme"], "rules/運用ルール.md", "rules readme common rule source")
     require(content["read_map"], "Dropbox", "read map Dropbox queue")
     require(content["handoff_readme"], "rules/運用ルール.md", "handoff folder current rule source")
