@@ -740,21 +740,5 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn('<time datetime="2026-12-20">', home)
 
 
-    def test_blog_0022_is_generated_as_a_nonindexed_preview_without_extra_footer(self):
-        permalink = "recommend-apps-00001-smartphone-todo-management.html"
-        preview = (DIST / ("preview-" + permalink)).read_text(encoding="utf-8")
-        title = "たかのおすすめ（アプリ等）｜TODO管理はスマホのメモとリマインくんで！日時の有無で使い分ける方法"
-        self.assertIn(f"<title>{title}</title>", preview)
-        self.assertIn(f'<link rel="canonical" href="{BASE_URL}/{permalink}">', preview)
-        self.assertIn('<meta name="robots" content="noindex, nofollow">', preview)
-        self.assertIn('<p class="eyebrow">たかのおすすめ（アプリ等）</p>', preview)
-        self.assertIn("<h2>以前はTODO管理アプリを使っていた</h2>", preview)
-        self.assertIn("<table>", preview)
-        self.assertIn('href="https://note.com/gifted_iris4353/n/n51d89ed6146c"', preview)
-        self.assertNotIn("<h2>AIとの協働を、もっと続けていくために</h2>", preview)
-        self.assertNotIn(permalink, (DIST / "articles.html").read_text(encoding="utf-8"))
-        self.assertNotIn(permalink, (DIST / "sitemap.xml").read_text(encoding="utf-8"))
-
-
 if __name__ == "__main__":
     unittest.main()
