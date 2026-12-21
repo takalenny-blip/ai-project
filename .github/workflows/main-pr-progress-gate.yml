@@ -122,20 +122,6 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-      - name: Test and build isolated BLOG-0022 preview for browser inspection
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'blog-0022-save-approved-final'
-        run: python3 -m unittest discover -s tests -p 'test_build_cloudflare_site_metadata.py' -k blog_0022 -v
-
-      - name: Upload isolated BLOG-0022 preview artifact
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'blog-0022-save-approved-final'
-        uses: actions/upload-artifact@v4
-        with:
-          name: blog-0022-preview
-          path: |
-            dist/preview-recommend-apps-00001-smartphone-todo-management.html
-            dist/images/taka-blog-banner.jpg
-          if-no-files-found: error
-          retention-days: 3
 
       - name: Verify historical direct-chat originals are unchanged
         env:
