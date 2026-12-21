@@ -444,6 +444,7 @@ def render_blog8_markdown(markdown_text):
         output.append("</tbody></table>")
     return "\n".join(output)
 
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE):
 
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
