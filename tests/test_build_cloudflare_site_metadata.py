@@ -492,7 +492,8 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-01-music.html": ("marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"),
             "ai-media-management-02-manga.html": ("ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"),
             "ai-media-management-03-movie-video.html": ("ai-media-management-02-manga.html", "ai-media-management-04-memento-database.html"),
-            "ai-media-management-04-memento-database.html": ("ai-media-management-03-movie-video.html", None),
+            "ai-media-management-04-memento-database.html": ("ai-media-management-03-movie-video.html", "recommend-apps-00001-smartphone-todo-management.html"),
+            "recommend-apps-00001-smartphone-todo-management.html": ("ai-media-management-04-memento-database.html", None),
         }
         expected_related = {
             "ai-blog-start.html": ["github-ai-conversation.html", "ai-trial-and-record.html"],
@@ -516,6 +517,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-02-manga.html": ["ai-media-management-01-music.html"],
             "ai-media-management-03-movie-video.html": ["marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"],
             "ai-media-management-04-memento-database.html": ["ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"],
+            "recommend-apps-00001-smartphone-todo-management.html": [],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
@@ -539,6 +541,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-02-manga.html": "media-management.html",
             "ai-media-management-03-movie-video.html": "media-management.html",
             "ai-media-management-04-memento-database.html": "media-management.html",
+            "recommend-apps-00001-smartphone-todo-management.html": "recommendations-apps.html",
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
