@@ -28,8 +28,6 @@ BLOG18_SOURCE = ROOT / "docs/企画/BLOG-0018/BLOG-0018_GitHub_Pages用.html"
 BLOG19_SOURCE = ROOT / "docs/企画/BLOG-0019/BLOG-0019_GitHub_Pages用.html"
 BLOG20_SOURCE = ROOT / "docs/企画/BLOG-0020/BLOG-0020_GitHub_Pages用.html"
 BLOG21_SOURCE = ROOT / "docs/企画/BLOG-0021/BLOG-0021_GitHub_Pages用.html"
-BLOG22_SOURCE = ROOT / "docs/企画/BLOG-0022/BLOG-0022_GitHub_Pages用.html"
-BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
 
@@ -102,10 +100,6 @@ BLOG20_DESCRIPTION = "映画・アニメ・ドラマなどの映像作品を、�
 BLOG21_TITLE = "生成AIで始めるメディア管理④Memento Database｜自分だけのメディア管理台帳を作る"
 BLOG21_PERMALINK = "ai-media-management-04-memento-database.html"
 BLOG21_DESCRIPTION = "Memento Databaseを使い、音楽アルバム、マンガ、TV音楽、番組や映画の視聴履歴、保存場所を自分で設計した台帳で管理。RECBOXが2台になった際の保存先項目の拡張例も紹介する。"
-BLOG22_TITLE = "たかのおすすめ（アプリ等）｜TODO管理はスマホのメモとリマインくんで！日時の有無で使い分ける方法"
-BLOG22_PERMALINK = "recommend-apps-00001-smartphone-todo-management.html"
-BLOG22_PREVIEW_PERMALINK = "preview-" + BLOG22_PERMALINK
-BLOG22_DESCRIPTION = "日時の決まっていない用事はスマホのメモ、決まった時間に知らせてほしい用事はLINEのリマインくん。Mi Band 5も組み合わせた、実際のTODO管理方法を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -451,7 +445,6 @@ def render_blog8_markdown(markdown_text):
     return "\n".join(output)
 
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE, BLOG22_SOURCE):
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
 
@@ -486,7 +479,6 @@ blog18_html = BLOG18_SOURCE.read_text(encoding="utf-8")
 blog19_html = BLOG19_SOURCE.read_text(encoding="utf-8")
 blog20_html = BLOG20_SOURCE.read_text(encoding="utf-8")
 blog21_html = BLOG21_SOURCE.read_text(encoding="utf-8")
-blog22_html = BLOG22_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -940,7 +932,7 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
         else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK, BLOG15_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
-        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK, BLOG19_PERMALINK, BLOG20_PERMALINK, BLOG22_PERMALINK)
+        else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK, BLOG19_PERMALINK, BLOG20_PERMALINK)
         else render_series_banner(permalink)
     )
     base_page = base_page.replace(
@@ -968,7 +960,6 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
         BLOG18_PERMALINK: "メディア管理｜第1部・音楽",
         BLOG19_PERMALINK: "メディア管理｜第2部・マンガ",
         BLOG20_PERMALINK: "メディア管理｜第3部・映画・映像",
-        BLOG22_PERMALINK: "たかのおすすめ（アプリ等）",
     }
     base_page = base_page.replace(
         '<p class="eyebrow">THIRD PART / GITHUB</p>',
@@ -997,7 +988,6 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
         BLOG18_PERMALINK: BLOG18_DESCRIPTION,
         BLOG19_PERMALINK: BLOG19_DESCRIPTION,
         BLOG20_PERMALINK: BLOG20_DESCRIPTION,
-        BLOG22_PERMALINK: BLOG22_DESCRIPTION,
     }
     description = descriptions.get(permalink, title)
     base_page = re.sub(
@@ -1089,19 +1079,6 @@ page21 = article_variant(page, BLOG21_TITLE, BLOG21_PERMALINK, blog21_html)
 (DIST / BLOG20_PERMALINK).write_text(page20, encoding="utf-8")
 (DIST / BLOG21_PERMALINK).write_text(page21, encoding="utf-8")
 
-# Keep BLOG-0022 available for layout review without publishing or indexing it.
-# Its approved manuscript already contains the note link, so do not append the
-# shared collaboration footer or public article navigation to this preview.
-page22_preview = article_variant(
-    page,
-    BLOG22_TITLE,
-    BLOG22_PERMALINK,
-    blog22_html,
-    include_shared_footer=False,
-    include_navigation=False,
-    noindex=True,
-)
-(DIST / BLOG22_PREVIEW_PERMALINK).write_text(page22_preview, encoding="utf-8")
 
 # Fail the build if BLOG-0017 is missing from the public article index.
 if not any(item["permalink"] == BLOG17_PERMALINK for item in ARTICLES):
