@@ -29,6 +29,7 @@ BLOG19_SOURCE = ROOT / "docs/企画/BLOG-0019/BLOG-0019_GitHub_Pages用.html"
 BLOG20_SOURCE = ROOT / "docs/企画/BLOG-0020/BLOG-0020_GitHub_Pages用.html"
 BLOG21_SOURCE = ROOT / "docs/企画/BLOG-0021/BLOG-0021_GitHub_Pages用.html"
 BLOG22_SOURCE = ROOT / "docs/企画/BLOG-0022/BLOG-0022_GitHub_Pages用.html"
+BLOG23_SOURCE = ROOT / "docs/企画/BLOG-0023/BLOG-0023_GitHub_Pages用.html"
 BLOG8_IMAGE_DIR = ROOT / "docs/企画/BLOG-0008/images"
 IMAGE_DIR = ROOT / "docs/企画/BLOG-0003/images"
 DIST = ROOT / "dist"
@@ -105,6 +106,9 @@ BLOG21_DESCRIPTION = "Memento Databaseを使い、音楽アルバム、マンガ
 BLOG22_TITLE = "たかのおすすめ（アプリ等）｜TODO管理はスマホのメモとリマインくんで！日時の有無で使い分ける方法"
 BLOG22_PERMALINK = "recommend-apps-00001-smartphone-todo-management.html"
 BLOG22_DESCRIPTION = "スマホのメモとLINEのリマインくんを日時の有無で使い分け、Mi Band 5の通知も活用。専用TODOアプリに頼らない、実体験に基づく管理方法を紹介する。"
+BLOG23_TITLE = "たかのおすすめ（映画）｜マッキー｜理屈抜きに面白い！とにかく一度観てみてほしいインド映画"
+BLOG23_PERMALINK = "recommended-movies-00002-makkhi.html"
+BLOG23_DESCRIPTION = "人間がハエに生まれ変わって復讐するという奇想天外な設定のインド映画『マッキー』。細かな筋書きを超えて、理屈抜きに面白いと感じた一本を紹介する。"
 SITE_IMAGE_URL = "https://takalenny-blip.github.io/ai-project/images/taka-blog-banner.jpg"
 ARTICLES = [
     # Keep publication dates for the homepage's recent-post display in sync with the Pages publication commits.
@@ -130,6 +134,7 @@ ARTICLES = [
     {"title": BLOG20_TITLE, "permalink": BLOG20_PERMALINK, "part": "メディア管理｜第3部・映画・映像", "description": BLOG20_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG21_TITLE, "permalink": BLOG21_PERMALINK, "part": "メディア管理｜第4部・Memento Database", "description": BLOG21_DESCRIPTION, "published_date": "2026-12-20"},
     {"title": BLOG22_TITLE, "permalink": BLOG22_PERMALINK, "part": "たかのおすすめ｜アプリ等", "description": BLOG22_DESCRIPTION, "published_date": "2026-12-21"},
+    {"title": BLOG23_TITLE, "permalink": BLOG23_PERMALINK, "part": "たかのおすすめ｜映画", "description": BLOG23_DESCRIPTION, "published_date": "2026-12-22"},
 ]
 
 # BLOG-0017 is a public article and is included in ARTICLES with its publication date.
@@ -191,6 +196,7 @@ ARTICLE_COLLECTIONS = {
     BLOG20_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG21_PERMALINK: ("メディア管理", "media-management.html"),
     BLOG22_PERMALINK: ("おすすめ（アプリ等）", "recommendations-apps.html"),
+    BLOG23_PERMALINK: ("おすすめ（映画）", "recommendations-movie.html"),
 }
 
 RELATED_ARTICLE_PERMALINKS = {
@@ -216,6 +222,7 @@ RELATED_ARTICLE_PERMALINKS = {
     BLOG20_PERMALINK: (BLOG17_PERMALINK, BLOG19_PERMALINK),
     BLOG21_PERMALINK: (BLOG18_PERMALINK, BLOG20_PERMALINK),
     BLOG22_PERMALINK: (),
+    BLOG23_PERMALINK: (BLOG7_PERMALINK,),
 }
 
 
@@ -472,7 +479,7 @@ def render_blog8_markdown(markdown_text):
         output.append("</tbody></table>")
     return "\n".join(output)
 
-for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE, BLOG21_SOURCE, BLOG22_SOURCE):
+for required_source in (SOURCE, BLOG1_SOURCE, BLOG2_SOURCE, BLOG4_SOURCE, BLOG5_SOURCE, BLOG6_SOURCE, BLOG7_SOURCE, BLOG8_SOURCE, BLOG9_SOURCE, BLOG10_SOURCE, BLOG11_SOURCE, BLOG12_SOURCE, BLOG13_SOURCE, BLOG14_SOURCE, BLOG15_SOURCE, BLOG16_SOURCE, BLOG17_SOURCE, BLOG18_SOURCE, BLOG19_SOURCE, BLOG20_SOURCE, BLOG21_SOURCE, BLOG22_SOURCE, BLOG23_SOURCE):
 
     if not required_source.is_file():
         raise SystemExit(f"missing source: {required_source}")
@@ -509,6 +516,7 @@ blog19_html = BLOG19_SOURCE.read_text(encoding="utf-8")
 blog20_html = BLOG20_SOURCE.read_text(encoding="utf-8")
 blog21_html = BLOG21_SOURCE.read_text(encoding="utf-8")
 blog22_html = BLOG22_SOURCE.read_text(encoding="utf-8")
+blog23_html = BLOG23_SOURCE.read_text(encoding="utf-8")
 blog9_markdown = BLOG9_SOURCE.read_text(encoding="utf-8")
 blog9_body = render_blog8_markdown(blog9_markdown)
 audio_player = (
@@ -1093,6 +1101,7 @@ page19 = article_variant(page, BLOG19_TITLE, BLOG19_PERMALINK, blog19_html)
 page20 = article_variant(page, BLOG20_TITLE, BLOG20_PERMALINK, blog20_html)
 page21 = article_variant(page, BLOG21_TITLE, BLOG21_PERMALINK, blog21_html)
 page22 = article_variant(page, BLOG22_TITLE, BLOG22_PERMALINK, blog22_html)
+page23 = article_variant(page, BLOG23_TITLE, BLOG23_PERMALINK, blog23_html)
 (DIST / BLOG1_PERMALINK).write_text(page1, encoding="utf-8")
 (DIST / BLOG2_PERMALINK).write_text(page2, encoding="utf-8")
 (DIST / PERMALINK).write_text(page3, encoding="utf-8")
@@ -1115,6 +1124,7 @@ page22 = article_variant(page, BLOG22_TITLE, BLOG22_PERMALINK, blog22_html)
 (DIST / BLOG20_PERMALINK).write_text(page20, encoding="utf-8")
 (DIST / BLOG21_PERMALINK).write_text(page21, encoding="utf-8")
 (DIST / BLOG22_PERMALINK).write_text(page22, encoding="utf-8")
+(DIST / BLOG23_PERMALINK).write_text(page23, encoding="utf-8")
 
 
 # Fail the build if BLOG-0017 is missing from the public article index.
