@@ -1503,7 +1503,11 @@ build_collection_page(
     "おすすめ（映画）",
     "recommendations-movie.html",
     "たかのおすすめ映画の記事一覧。",
-    [item for item in ARTICLES if item["permalink"] == BLOG7_PERMALINK],
+    [
+        item
+        for item in ARTICLES
+        if item["permalink"] in {BLOG7_PERMALINK, BLOG23_PERMALINK}
+    ],
     "映画のおすすめ記事を紹介します。", 
 )
 build_collection_page(
