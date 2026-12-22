@@ -145,6 +145,15 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         self.assertIn(blog20_permalink, (DIST / "articles.html").read_text(encoding="utf-8"))
         self.assertIn(blog20_permalink, (DIST / "sitemap.xml").read_text(encoding="utf-8"))
 
+    def test_movie_recommendation_collection_lists_both_public_movies(self):
+        collection = (DIST / "recommendations-movie.html").read_text(encoding="utf-8")
+        for permalink in (
+            "recommended-movies-00001-school-of-rock.html",
+            "recommended-movies-00002-makkhi.html",
+        ):
+            with self.subTest(permalink=permalink):
+                self.assertIn(f'href="{permalink}"', collection)
+
     def test_blog_0004_four_panel_manga_is_rendered(self):
         html = (DIST / "ai-trial-and-record.html").read_text(encoding="utf-8")
         self.assertIn('<figure class="blog4-manga">', html)
