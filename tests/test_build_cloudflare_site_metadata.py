@@ -548,6 +548,13 @@ class ArticleSeoMetadataTests(unittest.TestCase):
         }
         self.assertEqual(set(expected_neighbors), set(expected_related))
         self.assertEqual(set(expected_neighbors), set(expected_collections))
+        movie_collection = (DIST / "recommendations-movie.html").read_text(encoding="utf-8")
+        for movie_permalink in (
+            "recommended-movies-00001-school-of-rock.html",
+            "recommended-movies-00002-makkhi.html",
+        ):
+            with self.subTest(movie_collection_entry=movie_permalink):
+                self.assertIn(f'href="{movie_permalink}"', movie_collection)
         for permalink, (previous, following) in expected_neighbors.items():
             with self.subTest(permalink=permalink):
                 html = (DIST / permalink).read_text(encoding="utf-8")
