@@ -271,6 +271,23 @@ def render_recommendation_banner():
 </section>"""
 
 
+def render_movie_recommendation_banner():
+    return """<section class="series-banner" aria-labelledby="recommendation-title">
+  <div class="series-banner-inner">
+    <p class="series-kicker">たかのおすすめ｜映画</p>
+    <h2 class="series-title" id="recommendation-title">自分が出会った、いいものを紹介</h2>
+    <p class="series-description">心に残った映画や、誰かにすすめたくなった作品を自分の言葉で紹介します。</p>
+    <nav class="series-links" aria-label="おすすめカテゴリー">
+      <a class="series-link" href="recommendations-music.html">おすすめ（音楽）</a>
+      <a class="series-link" href="recommendations-movie.html" aria-current="page">おすすめ（映画）</a>
+      <a class="series-link" href="recommendations-manga.html">おすすめ（漫画）</a>
+      <a class="series-link" href="recommendations-apps.html">おすすめ（アプリ等）</a>
+      <a class="series-link series-link-all" href="articles.html">すべての記事</a>
+    </nav>
+  </div>
+</section>"""
+
+
 def render_manga_recommendation_banner():
     return """<section class="series-banner" aria-labelledby="recommendation-title">
   <div class="series-banner-inner">
@@ -968,7 +985,8 @@ def article_variant(base_page, title, permalink, body_html, *, include_shared_fo
     series_banner = (
         render_ai_try_series_banner(permalink)
         if permalink in (BLOG5_PERMALINK, BLOG9_PERMALINK, BLOG12_PERMALINK)
-        else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG7_PERMALINK, BLOG15_PERMALINK)
+        else render_recommendation_banner() if permalink in (BLOG6_PERMALINK, BLOG15_PERMALINK)
+        else render_movie_recommendation_banner() if permalink in (BLOG7_PERMALINK, BLOG23_PERMALINK)
         else render_manga_recommendation_banner() if permalink == BLOG10_PERMALINK
         else render_apps_recommendation_banner() if permalink == BLOG22_PERMALINK
         else "" if permalink in (BLOG8_PERMALINK, BLOG11_PERMALINK, BLOG13_PERMALINK, BLOG14_PERMALINK, BLOG16_PERMALINK, BLOG17_PERMALINK, BLOG18_PERMALINK, BLOG19_PERMALINK, BLOG20_PERMALINK)
