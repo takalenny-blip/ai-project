@@ -519,7 +519,7 @@ class ArticleSeoMetadataTests(unittest.TestCase):
             "ai-media-management-03-movie-video.html": ["marutoku-recbox-hdd-expansion-03.html", "ai-media-management-02-manga.html"],
             "ai-media-management-04-memento-database.html": ["ai-media-management-01-music.html", "ai-media-management-03-movie-video.html"],
             "recommend-apps-00001-smartphone-todo-management.html": [],
-            "recommended-movies-00002-makkhi.html": [],
+            "recommended-movies-00002-makkhi.html": ["recommended-movies-00001-school-of-rock.html"],
         }
         expected_collections = {
             "ai-blog-start.html": "ai-environment.html",
